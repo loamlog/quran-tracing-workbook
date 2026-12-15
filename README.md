@@ -1,10 +1,14 @@
 # ชุดฝึกเขียนอัลกุรอาน · Quran Tracing Workbook
 
-หน้าเว็บสำหรับสร้างไฟล์ PDF ฝึกเขียนตามรอยอักษรสีจางในมุสหัฟมะดีนะฮ์ เลือกซูเราะฮ์/ญุซ/หน้า แล้วดาวน์โหลดไปพิมพ์ได้ ไฟล์ถูกสร้างบนเครื่องของผู้ใช้เอง ไม่ต้องมีบัญชีใดๆ
+หน้าเว็บ: https://loamlog.github.io/quran-tracing-workbook/
 
-A page that builds printable tracing-practice PDFs of the Madinah mushaf. The file is built in the visitor's own browser; no account is needed.
+เลือกซูเราะฮ์ ญุซอ์ หรือเลขหน้า แล้วดาวน์โหลดแบบฝึกเขียนตามรอยอักษรสีจางของมุศฮัฟมะดีนะฮ์เป็น PDF ขนาด A4 ไปพิมพ์ ไฟล์ถูกสร้างบนเครื่องของผู้ใช้เอง ไม่ต้องมีบัญชีใด ๆ
 
-Non-commercial, made for learning.
+Choose a surah, juz or page range and download a printable A4 PDF for tracing the Madinah mushaf. The file is built in the visitor's own browser; no account is needed.
+
+จัดทำเพื่อการเรียนรู้ ไม่แสวงหากำไร · Non-commercial, made for learning.
 
 - `index.html` — the page (single file)
 - `pdf/` — source pages the page reads from
+
+ชื่อซูเราะฮ์และคำทับศัพท์เทียบตามคู่มือการจัดมาตรฐานและตรวจภาษาของมุนาดิยา ซึ่งยึดหลักเกณฑ์ของราชบัณฑิตยสถาน
