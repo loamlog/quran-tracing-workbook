@@ -13,8 +13,7 @@
 <meta property="og:description" content="เลือกซูเราะฮ์ แล้วดาวน์โหลดแบบฝึกเขียนตามรอยมุศฮัฟมะดีนะฮ์ไปพิมพ์ ใช้ฟรี ไม่ต้องสมัครสมาชิก">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loamlog.github.io/quran-tracing-workbook/">
-<meta name="theme-color" content="#f6f5ee" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#0a100d" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#12392a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b5a40'/%3E%3Cpath d='M16 10c-2.5-2-6-2.2-9-1.5v14c3-.7 6.5-.5 9 1.5 2.5-2 6-2.2 9-1.5v-14c-3-.7-6.5-.5-9 1.5zm0 0v14' fill='none' stroke='%23f1dfa6' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&family=Jost:wght@500;600&family=Mali:wght@500;600&family=Cinzel:wght@600;700&family=Aref+Ruqaa:wght@700&family=Amiri+Quran&display=swap">
@@ -40,27 +39,29 @@
 [hidden]{display:none!important}
 html{font-size:calc(var(--fs)*var(--zoom,1));-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (min-width:700px){:root{--fs:17px}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;padding:env(safe-area-inset-top,0) 0 0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;padding:0}
 button,input,select,summary{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;border:0;background:none}
 h1,h2,h3,p,ol{margin:0}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.band{height:12px;border-bottom:1px solid var(--gold);
-background:radial-gradient(circle at 50% 50%,var(--rose) 0 1.6px,transparent 2.2px) 0 0/12px 12px,
-linear-gradient(45deg,transparent 45%,var(--frame) 45% 55%,transparent 55%) 0 0/12px 12px,
-linear-gradient(-45deg,transparent 45%,var(--frame) 45% 55%,transparent 55%) 0 0/12px 12px,var(--surface)}
 .app{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .order,.desk,.foot{max-width:640px;margin-inline:auto}
-.order{padding:12px 18px 18px}
-/* header */
-.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px}
-.tools{display:flex;margin:0 -10px 0 auto}
-.tool{display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:40px;justify-content:center;padding:0 8px;border-radius:999px;font-size:.88rem;font-weight:500;color:var(--ink2);white-space:nowrap}
-.tool:hover{background:var(--soft);color:var(--ink)}
+.order{padding:2px 18px 18px}.order .step:first-child{margin-top:14px}.step,.desk{scroll-margin-top:14px}
+/* header: a deep green heading with a scalloped edge, like the border of the mushaf pages */
+.mast{position:relative;background:#12392a;color:#fdf8e6;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px 16px;margin-bottom:17px}
+.mast::before{content:"";position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44' fill='none' stroke='%23f1dfa6' stroke-width='1'%3E%3Crect x='11' y='11' width='22' height='22'/%3E%3Crect x='11' y='11' width='22' height='22' transform='rotate(45 22 22)'/%3E%3Cpath d='M0 22h6.4M37.6 22H44M22 0v6.4M22 37.6V44'/%3E%3C/svg%3E") 50% 0/44px;-webkit-mask:linear-gradient(90deg,transparent 22%,#000);mask:linear-gradient(90deg,transparent 22%,#000)}
+.mast::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='17' viewBox='0 0 26 17'%3E%3Cpath d='M0 0h26v3.5c-5 .3-8.5 2.5-10.5 6.5L13 15l-2.5-5C8.5 6 5 3.8 0 3.5z' fill='%2312392a'/%3E%3Cpath d='M0 3.5c5 .3 8.5 2.5 10.5 6.5l2.5 5 2.5-5c2-4 5.5-6.2 10.5-6.5' fill='none' stroke='%23c9a55a' stroke-width='1.3'/%3E%3Ccircle cx='13' cy='6.2' r='1.9' fill='%23e08ba5'/%3E%3Ccircle cx='0' cy='7.5' r='1.2' fill='%23c9a55a'/%3E%3Ccircle cx='26' cy='7.5' r='1.2' fill='%23c9a55a'/%3E%3C/svg%3E") 50% 0/26px 17px repeat-x}
+.mi{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 11px;max-width:616px;margin:0 auto}
+.logo{flex:none;width:50px;height:50px}
+.mt{flex:1 1 170px;min-width:0}
+h1{font-family:var(--f-head);font-size:min(1.24rem,5.1vw);line-height:1.35;font-weight:600;white-space:nowrap}
+:lang(en) h1{font-size:min(1.04rem,4.1vw)}
+.lede{color:#cfdccb;font-size:min(.84rem,3.5vw);line-height:1.45}
+.tools{display:flex;margin-left:auto}
+.tool{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:36px;padding:0 6px;border-radius:999px;font-size:.86rem;font-weight:600;color:#e9dcb4}
+.tool:hover{background:rgba(255,255,255,.1)}.mast :focus-visible{outline-color:#e3c67f}
 .tool svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .szi{font-size:.82em;line-height:1}.szi b{font-size:1.5em;font-weight:600}
-h1{font-family:var(--f-head);font-size:1.38rem;line-height:1.35;font-weight:600}
-.lede{flex:1 1 100%;color:var(--ink2);font-size:.94rem;line-height:1.5}
 /* steps */
 .step{margin-top:22px}
 .sh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sh,.sh h2{font-family:var(--f-head);font-size:1.14rem;line-height:1.35;font-weight:600}.sh h2{display:flex;align-items:center;gap:10px;margin-right:auto}
@@ -97,27 +98,6 @@ input:focus-visible+span,input:focus-visible+.swc,input:focus-visible+.dtc{outli
 input[type=text],input[type=search]{width:100%;height:56px;padding:0 16px;border:1.5px solid var(--ctl);border-radius:13px;background:var(--surface);font-size:max(1.05rem,16px);min-width:0}
 input::placeholder{color:var(--ink2);opacity:.85}
 .pgin input,.cnt input{text-align:center;font-family:var(--f-num);font-weight:700;font-size:1.4rem;margin-top:6px}
-/* optional settings: one row each, showing what is set now */
-.prt,.more{width:calc(100% - 36px);max-width:604px;margin:22px auto 0}
-.more{border-radius:16px;background:var(--soft);padding:0 16px}
-.pr2{margin:0;border-radius:15px;background:var(--soft);padding:2px 16px}
-.pr2 div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;line-height:1.45}.pr2 div+div{border-top:1px solid var(--line)}
-.pr2 dt{color:var(--ink2)}.pr2 dd{margin:0;font-weight:600;text-align:right}
-.man summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:500;color:var(--green)}.man summary::before{content:"+";width:1.3em;font-weight:700}.man[open] summary::before{content:"−"}
-.man ol{padding-left:1.5em}.man li{margin:3px 0}.prt .note,#prt2 .note{margin-top:4px}
-.more>.opts{padding-bottom:6px}
-.more .ch>span,.more .sb,.more .quick span{background:var(--bg)}
-.more .ch input:checked+span{background:var(--wash)}.more .quick input:checked+span{background:var(--green)}
-.more summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 2px;cursor:pointer;list-style:none}
-.more summary::-webkit-details-marker{display:none}
-.more>summary::after,.opts summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px 2px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
-.more[open]>summary::after,.opts details[open] summary::after{transform:rotate(225deg);margin-bottom:-5px}
-.more[open]>summary .ov{visibility:hidden}
-.opts details{border-top:1px solid var(--line)}
-.ol{font-weight:600;flex:none}
-.ov{flex:1;min-width:0;text-align:right;color:var(--ink2);font-size:.93rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.od{padding:4px 0 24px}
-/* choices: a radio dot that fills, never colour alone */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stack{display:grid;gap:8px}
 .ch>span{display:block;height:100%;padding:13px 14px 13px 48px;border-radius:14px;background:var(--soft);position:relative;line-height:1.4}
@@ -135,11 +115,11 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .sheet.w{width:74px;height:52px;margin:3px 0 14px}
 .sheet i{flex:1;border:1.5px solid #6f9a5c;background:repeating-linear-gradient(#8a978c 0 2px,transparent 2px 6px) center/72% 78% no-repeat}
 .seq{font-family:var(--f-num);font-size:1rem!important;letter-spacing:.04em}
-.cnt{display:grid;grid-template-columns:56px 104px 56px;gap:10px;align-items:center}
-.cnt input{margin:0}
-.sb{height:56px;border-radius:50%;background:var(--soft);color:var(--green);font-size:1.7rem;line-height:1;font-weight:500}
+.cnt{display:grid;grid-template-columns:44px 58px 44px;gap:6px;align-items:center}
+.cnt input{margin:0;height:44px;padding:0 4px;font-size:1.2rem}
+.sb{height:44px;border-radius:50%;background:var(--soft);color:var(--green);font-size:1.7rem;line-height:1;font-weight:500}
 .sb:hover{background:var(--wash)}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick{display:flex;flex-wrap:wrap;gap:7px}
 .quick span{display:flex;align-items:center;justify-content:center;min-width:54px;height:44px;border-radius:999px;background:var(--soft);font-family:var(--f-num);font-weight:700}
 .quick input:checked+span{background:var(--green);color:var(--on-green)}
 /* cover */
@@ -151,6 +131,24 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .cg{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,13fr);gap:16px;align-items:center}
 .covbig{display:block;padding:0;cursor:zoom-in}
 .covbig .pg{width:100%;border-radius:5px;box-shadow:0 12px 22px -14px rgba(20,36,27,.75),0 0 0 1px var(--line)}
+/* printer settings */
+.prt{width:calc(100% - 36px);max-width:604px;margin:22px auto 0}
+.pr2{margin:0;border-radius:15px;background:var(--soft);padding:2px 16px}
+.pr2 div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;line-height:1.45}.pr2 div+div{border-top:1px solid var(--line)}
+.pr2 dt{color:var(--ink2)}.pr2 dd{margin:0;font-weight:600;text-align:right}
+.man summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:500;color:var(--green)}.man summary::before{content:"+";width:1.3em;font-weight:700}.man[open] summary::before{content:"−"}
+.man ol{padding-left:1.5em}.man li{margin:3px 0}.prt .note,#prt2 .note{margin-top:4px}
+/* small two- or three-way choices */
+.mini2{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--soft)}
+.mini2 label{position:relative;flex:1 1 auto}
+.mini2 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.mini2 span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;padding:3px 10px;border-radius:9px;font-size:.9rem;font-weight:500;line-height:1.35;color:var(--ink2);text-align:center}
+.mini2 small{font-family:var(--f-num);font-size:.82rem;font-weight:400;letter-spacing:.04em}
+.mini2 input:checked+span{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(20,36,27,.2)}
+.mini2.dk{background:var(--desk2);margin-bottom:10px}.mini2.dk span{color:var(--dink2);min-height:42px;padding:3px 6px}.mini2.dk input:checked+span{background:var(--gbtn);color:var(--ongold);box-shadow:none}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px}#covSet .lr .lab{margin:0}.lg span{min-height:36px;font-size:.86rem}
+.rep{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.rep .lab{margin:0}
+#many{display:grid;gap:8px;margin-top:8px}
 /* printing styles as pictures */
 .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .look{position:relative;display:block}
@@ -184,7 +182,7 @@ input::placeholder{color:var(--ink2);opacity:.85}
 #covSet .lab{margin:14px 0 8px}#covSet .cg .lab{margin-top:0}#owner{margin-top:14px;height:50px}
 .foot{padding:20px 18px 4px;text-wrap:balance;font-size:.86rem;color:var(--ink2);text-align:center}
 /* preview desk */
-.desk{scroll-margin-top:8px;width:calc(100% - 20px);background:var(--desk);color:var(--dink);border-radius:20px;padding:16px 14px 12px}
+.desk{width:calc(100% - 20px);background:var(--desk);color:var(--dink);border-radius:20px;padding:16px 14px 12px}
 .desk .sh{margin-bottom:2px}.sumtxt{margin-bottom:12px}
 .desk .no circle{vector-effect:non-scaling-stroke}
 .dtitle{font-size:1.15rem;font-weight:600;line-height:1.4}
@@ -273,13 +271,13 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .picker[open]{height:min(760px,calc(100dvh - 60px))}
 }
 @media (max-width:999px){.rail{display:none}}
-@media (min-width:700px){h1{font-size:1.7rem}}
+@media (min-width:700px){h1,:lang(en) h1{font-size:1.4rem}.lede{font-size:.94rem}.logo{width:60px;height:60px}.mast{padding-block:16px}}
 @media (min-width:700px) and (max-width:999px){.pic{height:112px}.mp{width:74px}#picOne .mp{width:78px}#picTwo .mp{width:68px}#picBook .mp{width:70px}.look b{font-size:1.1rem}.look small{font-size:.86rem}.cg{grid-template-columns:200px minmax(0,1fr);gap:26px}}
 @media (min-width:1000px){
 .app{display:grid;grid-template-columns:minmax(440px,41%) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;padding:0}
-.order,.prt,.more,.foot{grid-column:1;width:calc(100% - 2*clamp(24px,3.4vw,52px));max-width:560px;margin-inline:auto;padding-inline:0}
-.order{padding-top:20px}.more{padding-inline:16px}.foot{padding-bottom:12px}
-.desk{grid-column:2;grid-row:1/6;position:sticky;top:0;height:100vh;width:auto;max-width:none;margin:0;border-radius:0;padding:24px clamp(22px,2.6vw,40px) 22px;display:flex;flex-direction:column}
+.mast{grid-column:1;padding-inline:clamp(22px,3.2vw,48px)}.mi{max-width:560px}
+.order,.prt,.foot{grid-column:1;width:calc(100% - 2*clamp(24px,3.4vw,52px));max-width:560px;margin-inline:auto;padding-inline:0}
+.desk{grid-column:2;grid-row:1/7;position:sticky;top:0;height:100vh;width:auto;max-width:none;margin:0;border-radius:0;padding:24px clamp(22px,2.6vw,40px) 22px;display:flex;flex-direction:column}
 .pbody{flex:1;min-height:0;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px}
 .pbody.norail{grid-template-columns:minmax(0,1fr)}
 .pcol{min-height:0}.pstage{flex:1 1 0;min-height:0}#pSlide{display:none}
@@ -301,6 +299,7 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .st-work{text-align:center}.st-work .alt{width:100%;margin-top:18px}
 .file{display:flex;align-items:center;gap:13px}
 .file svg{flex:none;width:38px;height:38px;fill:none;stroke:var(--green);stroke-width:1.5;stroke-linejoin:round}
+.file>span{flex:1;min-width:0}#fname{height:48px}#dnRen{padding:8px 4px;color:var(--green);font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
 .file b{display:block;font-weight:600;line-height:1.45;word-break:break-word}.file small{color:var(--ink2);font-size:.9rem}
 .where{margin-top:14px;padding:13px 16px;border-radius:14px;background:var(--wash);line-height:1.6}
 .where:empty{display:none}.where b{display:block}
@@ -315,19 +314,19 @@ input::placeholder{color:var(--ink2);opacity:.85}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="ros" viewBox="0 0 44 44"><g style="fill:var(--rose-soft);stroke:var(--rose);stroke-width:.8"><circle cx="22" cy="5" r="4.6"/><circle cx="30.5" cy="7.3" r="4.6"/><circle cx="36.7" cy="13.5" r="4.6"/><circle cx="39" cy="22" r="4.6"/><circle cx="36.7" cy="30.5" r="4.6"/><circle cx="30.5" cy="36.7" r="4.6"/><circle cx="22" cy="39" r="4.6"/><circle cx="13.5" cy="36.7" r="4.6"/><circle cx="7.3" cy="30.5" r="4.6"/><circle cx="5" cy="22" r="4.6"/><circle cx="7.3" cy="13.5" r="4.6"/><circle cx="13.5" cy="7.3" r="4.6"/></g><circle cx="22" cy="22" r="14.5" style="fill:var(--surface);stroke:var(--gold);stroke-width:1.6"/><circle cx="22" cy="22" r="11.8" style="fill:none;stroke:var(--rose);stroke-width:.7"/></symbol>
 </defs></svg>
-<div class="band" aria-hidden="true"></div>
 <div class="app">
-<main class="order">
 <header class="mast">
-<h1 data-en="Quran Tracing Workbook">ชุดฝึกเขียนอัลกุรอาน</h1>
+<div class="mi">
+<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#e3c67f"><g stroke-width="1.6"><rect x="12" y="12" width="40" height="40" rx="1.5"/><rect x="12" y="12" width="40" height="40" rx="1.5" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="17.5" fill="#0f3325" stroke-width="1.2"/></g><path d="M32 25.5c-3.6-2.6-7.8-3.1-11.5-2.4v15.5c3.7-.7 7.9-.2 11.5 2.4 3.6-2.6 7.8-3.1 11.5-2.4v-15.5c-3.7-.7-7.9-.2-11.5 2.4zm0 0v15.5" fill="#fdf8e6" stroke="#b8964a" stroke-width="1.1" stroke-linejoin="round"/><path d="M23.5 28.2c2-.2 4 .1 5.8.9M23.5 31.8c2-.2 4 .1 5.8.9M34.700 29.1c1.8-.8 3.8-1.1 5.8-.9M34.700 32.700c1.8-.8 3.8-1.1 5.8-.9" stroke="#a9b8a4" stroke-width="1.3" fill="none" stroke-linecap="round"/><g fill="#e9a3b8"><circle cx="32" cy="5.4" r="2"/><circle cx="32" cy="58.6" r="2"/><circle cx="5.4" cy="32" r="2"/><circle cx="58.6" cy="32" r="2"/></g></svg>
+<div class="mt"><h1 data-en="Quran Tracing Workbook">ชุดฝึกเขียนอัลกุรอาน</h1>
+<p class="lede" data-en="Print, then trace the faint letters">พิมพ์ออกมา แล้วเขียนทับตัวสีจาง</p></div>
 <div class="tools">
 <button type="button" class="tool ic" id="sizeBtn"><span class="szi" aria-hidden="true">ก<b>ก</b></span></button>
 <button type="button" class="tool" id="langBtn"><span id="langLab">EN</span></button>
 <button type="button" class="tool ic" id="thm"></button>
-</div>
-<p class="lede" data-en="Download, print, and write over the faint letters.">ดาวน์โหลดไปพิมพ์ แล้วเขียนทับตัวสีจางได้เลย</p>
+</div></div>
 </header>
-
+<main class="order">
 <form id="order" autocomplete="off">
 <section class="step" aria-labelledby="t1">
 <h2 class="sh" id="t1"><svg class="no" viewBox="0 0 44 44" aria-hidden="true"><use href="#ros"/><text x="22" y="28">1</text></svg><span data-en="What would you like to write?">อยากฝึกเขียนส่วนไหน</span></h2>
@@ -359,6 +358,18 @@ input::placeholder{color:var(--ink2);opacity:.85}
 <label class="look"><input type="radio" name="layout" value="one"><span><i class="pic" id="picOne"></i><b data-en="1 page">1 หน้า</b><small data-en="1 page a sheet, one side">แผ่นละ 1 หน้า<br>พิมพ์หน้าเดียว</small><em id="nOne"></em></span></label>
 <label class="look"><input type="radio" name="layout" value="two"><span><i class="pic" id="picTwo"></i><b data-en="2 pages">2 หน้า</b><small data-en="2 pages a sheet, sideways">แผ่นละ 2 หน้า<br>กระดาษแนวนอน</small><em id="nTwo"></em></span></label>
 </div>
+<div class="rep"><span class="lab" id="repL" data-en="Rounds of practice">ฝึกทั้งหมดกี่รอบ</span><div class="cnt">
+<button type="button" class="sb" id="cMinus" aria-label="ลดจำนวน" data-en-aria="Fewer">−</button>
+<input id="cust" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="1" aria-label="จำนวนรอบ 1 ถึง 500" data-en-aria="Rounds, 1 to 500">
+<button type="button" class="sb" id="cPlus" aria-label="เพิ่มจำนวน" data-en-aria="More">+</button>
+</div></div>
+<div id="many" hidden><div class="quick" role="radiogroup" aria-label="เลือกจำนวนแบบเร็ว" data-en-aria="Quick choices">
+<label><input type="radio" name="copies" value="1" checked><span>1</span></label><label><input type="radio" name="copies" value="10"><span>10</span></label><label><input type="radio" name="copies" value="20"><span>20</span></label><label><input type="radio" name="copies" value="50"><span>50</span></label><label><input type="radio" name="copies" value="100"><span>100</span></label>
+</div>
+<div class="mini2" id="arrange" hidden role="radiogroup" aria-label="เรียงแผ่น" data-en-aria="Order of the sheets">
+<label><input type="radio" name="arr" value="group" checked><span data-en="Same page together">หน้าเดิมติดกัน<small>1 1 2 2 3 3</small></span></label>
+<label><input type="radio" name="arr" value="cycle"><span data-en="Whole set, then again">ครบชุดแล้ววนใหม่<small>1 2 3 1 2 3</small></span></label>
+</div></div>
 </section>
 
 <section class="step" aria-labelledby="t3">
@@ -369,7 +380,8 @@ input::placeholder{color:var(--ink2);opacity:.85}
 <div class="cg"><button type="button" class="covbig" id="covBig" aria-label="ขยายดูปก" data-en-aria="Enlarge the cover"></button>
 <div><p class="lab"><span data-en="Colour">สี</span> <b class="now" id="palNow"></b></p>
 <div class="swg" id="palGrid" role="radiogroup" aria-label="สีปก" data-en-aria="Cover colour"></div></div></div>
-<p class="lab"><span data-en="Design">ลาย</span> <b class="now" id="dsNow"></b></p>
+<div class="lr"><p class="lab"><span data-en="Design">ลาย</span> <b class="now" id="dsNow"></b></p>
+<div class="mini2 lg" role="radiogroup" aria-label="ภาษาบนปก" data-en-aria="Language on the cover"><label><input type="radio" name="clang" value="th" checked><span>ปกไทย</span></label><label><input type="radio" name="clang" value="en"><span>English</span></label></div></div>
 <div class="dsg" id="dsGrid" role="radiogroup" aria-label="ลายปก" data-en-aria="Cover design"></div>
 <input id="owner" type="text" maxlength="30" placeholder="ชื่อเจ้าของสมุด (ไม่ใส่ก็ได้)" data-en-ph="Name on the cover (optional)" aria-label="ชื่อเจ้าของสมุด" data-en-aria="Name on the cover" autocomplete="off" spellcheck="false">
 <input type="radio" name="aud" value="all" checked hidden>
@@ -381,6 +393,11 @@ input::placeholder{color:var(--ink2);opacity:.85}
 <aside class="desk" id="proof" aria-labelledby="t4">
 <h2 class="sh" id="t4" data-en="What you will get">ตัวอย่างที่จะได้</h2>
 <p class="sumtxt" id="sumTxt"></p>
+<div class="mini2 dk" role="radiogroup" aria-label="ขนาดบนแผ่น" data-en-aria="Size on the sheet">
+<label><input type="radio" name="align" value="full" checked><span data-en="Full sheet">เต็มแผ่น</span></label>
+<label id="fitTile"><input type="radio" name="align" value="fit"><span data-en="Centred">กรอบกลางแผ่น</span></label>
+<label><input type="radio" name="align" value="orig"><span data-en="As in the book">ขอบเท่าเล่มจริง</span></label>
+</div>
 <div class="pbody" id="pbody">
 <div class="pcol">
 <div class="pstage" id="pstage"><div class="pages" id="ppages"></div></div>
@@ -403,42 +420,6 @@ input::placeholder{color:var(--ink2);opacity:.85}
 </div>
 </aside>
 <section class="prt" aria-labelledby="t5"><h2 class="sh" id="t5" data-en="Printer settings">ตั้งค่าเครื่องพิมพ์</h2><div id="prt"></div></section>
-<details class="more" id="more"><summary><span class="ol" data-en="Other settings">ตั้งค่าอื่น ๆ</span><span class="ov" id="vAll"></span></summary>
-<div class="opts">
-<details name="opt" id="oSize"><summary><span class="ol" data-en="Size on the sheet">ขนาดบนแผ่น</span><span class="ov" id="vSize"></span></summary>
-<div class="od">
-<div class="stack" role="radiogroup" aria-label="ขนาดบนแผ่น" data-en-aria="Size on the sheet">
-<label class="ch"><input type="radio" name="align" value="full" checked><span><b data-en="Full sheet">เต็มแผ่น</b><small data-en="Largest letters, with room to bind">ตัวใหญ่สุด เผื่อที่เย็บเล่มไว้แล้ว</small></span></label>
-<label class="ch" id="fitTile"><input type="radio" name="align" value="fit"><span><b data-en="Centred">กรอบอยู่กลางแผ่น</b><small data-en="A little smaller, even margins">เล็กลงเล็กน้อย ขอบซ้ายขวาเท่ากัน</small></span></label>
-<label class="ch"><input type="radio" name="align" value="orig"><span><b data-en="Margins as in the book">ขอบเท่าเล่มจริง</b><small data-en="A little smaller, the original margins">เล็กลงเล็กน้อย เว้นขอบตามต้นฉบับ</small></span></label>
-</div></div></details>
-<details name="opt" id="oCopies"><summary><span class="ol" data-en="Repeat">ฝึกซ้ำ</span><span class="ov" id="vCopies"></span></summary>
-<div class="od">
-<p class="lab" data-en="How many rounds?">อยากฝึกทั้งหมดกี่รอบ</p>
-<div class="cnt">
-<button type="button" class="sb" id="cMinus" aria-label="ลดจำนวน" data-en-aria="Fewer">−</button>
-<input id="cust" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="1" aria-label="จำนวนรอบ 1 ถึง 500" data-en-aria="Rounds, 1 to 500">
-<button type="button" class="sb" id="cPlus" aria-label="เพิ่มจำนวน" data-en-aria="More">+</button>
-</div>
-<div class="quick" role="radiogroup" aria-label="เลือกจำนวนแบบเร็ว" data-en-aria="Quick choices">
-<label><input type="radio" name="copies" value="1" checked><span>1</span></label><label><input type="radio" name="copies" value="10"><span>10</span></label><label><input type="radio" name="copies" value="20"><span>20</span></label><label><input type="radio" name="copies" value="50"><span>50</span></label><label><input type="radio" name="copies" value="100"><span>100</span></label>
-</div>
-<div id="arrange" hidden>
-<p class="lab" data-en="Order of the sheets">เรียงแผ่นแบบไหน</p>
-<div class="stack" role="radiogroup">
-<label class="ch"><input type="radio" name="arr" value="group" checked><span><b data-en="Finish one page, then the next">ฝึกหน้าเดิมให้ครบก่อน</b><small class="seq">1 1 1 · 2 2 2 · 3 3 3</small></span></label>
-<label class="ch"><input type="radio" name="arr" value="cycle"><span><b data-en="Go through all pages, then start again">ฝึกครบทุกหน้า แล้ววนใหม่</b><small class="seq">1 2 3 · 1 2 3 · 1 2 3</small></span></label>
-</div></div>
-</div></details>
-<details name="opt" id="oLang"><summary><span class="ol" data-en="Language on the cover">ภาษาบนปก</span><span class="ov" id="vLang"></span></summary>
-<div class="od"><div class="two" role="radiogroup" aria-label="ภาษาบนปก" data-en-aria="Language on the cover">
-<label class="ch"><input type="radio" name="clang" value="th" checked><span><b>ไทย</b></span></label>
-<label class="ch"><input type="radio" name="clang" value="en"><span><b>English</b></span></label>
-</div></div></details>
-<details name="opt" id="oName"><summary><span class="ol" data-en="File name">ชื่อไฟล์</span><span class="ov" id="vName"></span></summary>
-<div class="od"><input id="fname" type="text" spellcheck="false" aria-label="ชื่อไฟล์" data-en-aria="File name"></div></details>
-</div>
-</details>
 <p class="foot" data-en="Not for profit · built on your own device">ไม่แสวงหากำไร · ไฟล์สร้างบนเครื่องของคุณเอง</p>
 <p class="foot sh2"><button type="button" class="lk" id="copyLink"></button></p>
 </div>
@@ -453,7 +434,7 @@ input::placeholder{color:var(--ink2);opacity:.85}
 <div class="dh1"><h2 id="dnT"></h2><button type="button" class="x" id="dnX" aria-label="ปิด" data-en-aria="Close">✕</button></div>
 <div class="dnb" data-st="work" id="dnB">
 <div class="st-work"><div class="big" id="pct">0%</div><div class="track"><i id="prog"></i></div><p id="wk"></p><p class="dnf" data-en="Keep this page open until it finishes.">อย่าเพิ่งปิดหน้านี้จนกว่าจะเสร็จ</p><button type="button" class="alt" id="stop" data-en="Cancel">ยกเลิก</button></div>
-<div class="st-ready"><p class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5"/></svg><span><b id="dnF"></b><small id="dnS"></small></span></p>
+<div class="st-ready"><div class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5"/></svg><span><b id="dnF"></b><input id="fname" type="text" spellcheck="false" aria-label="ชื่อไฟล์" data-en-aria="File name" enterkeyhint="done" hidden><small><span id="dnS"></span> · <button type="button" id="dnRen" data-en="Rename">แก้ชื่อไฟล์</button></small></span></div>
 <p class="where" id="where"></p>
 <div class="dna">
 <button type="button" class="go" id="dnSave"></button>
@@ -540,7 +521,7 @@ function plan(units,c,arr,mode=val("layout")){
   if(cv)out.push(COVERU);
   if(!book){out.push(...seq);if(cv&&mode!=="two")out.push(COVERB);return out;}
   if(cv)B();
-  const leaf=units.length>1;
+  const leaf=units.length>1||c===1; /* many rounds of a single page simply fill both sides */
   for(const u of seq){if(leaf&&(out.length%2===0)!==(u.p%2===0))B();out.push(u);}
   if(cv){if(out.length%2)B();B();out.push(COVERB);}
   return out;
@@ -571,7 +552,7 @@ async function buildPdf(PDFLib,getBuf,PARTS,items,progress,makeCover){
     }
     if(i%25===0){progress("pages",i+1,items.length);await new Promise(r=>setTimeout(r,0));}
   }
-  out.setTitle(cleanName($("fname").value).replace(/\.pdf$/,""));
+  out.setTitle(cleanName(suggest()).replace(/\.pdf$/,""));
   /* tell the print window what to do, where the program listens: actual size, both sides, turned on the long edge, right to left */
   try{const v=out.catalog.getOrCreateViewerPreferences();v.setPrintScaling(PDFLib.PrintScaling.None);v.setReadingDirection(PDFLib.ReadingDirection.R2L);v.setDuplex(isBook()?PDFLib.Duplex.DuplexFlipLongEdge:PDFLib.Duplex.Simplex);}catch(_){}
   return await out.save({useObjectStreams:true});
@@ -595,7 +576,7 @@ const EN=()=>LANG==="en";
 const TR=(th,en)=>LANG==="en"?en:th;
 const sn=k=>LANG==="en"?SUR_EN[k-1]:SURAHS[k-1][0];
 const say=(t,c)=>{const m=$("msg");m.textContent=t||"";m.className="msg"+(c?" "+c:"");};
-let nameTouched=false,lastScope="surah",sig="",curUnits=[],cur=0,lastRange=[1,2],busy=false;
+let lastScope="surah",sig="",curUnits=[],cur=0,lastRange=[1,2],busy=false;
 const off=new Set();
 const ukey=u=>u.k+u.side;
 const isTwo=()=>val("layout")==="two",isBook=()=>val("layout")==="book";
@@ -851,7 +832,7 @@ function render(){
     buildRail();showProof();
   }
   const on=realUnits().filter(u=>!off.has(ukey(u))),pl=plan(on,c,"cycle"),n=sheetsOf(pl);
-  $("arrange").hidden=!(on.length>1&&c>1&&!isBook());
+  $("arrange").hidden=!(on.length>1&&c>1&&!isBook());$("many").hidden=c<2;
   /* desk and bar */
   const sc=val("scope"),[lo,hi]=sc==="surah"||sc==="juz"?lohi():[0,0],mb=Math.round(netMB(on.map(u=>u.k)));
   const both=isBook()?TR(" พิมพ์หน้า-หลัง",", both sides"):"",skip=realUnits().length-on.length;
@@ -862,15 +843,10 @@ function render(){
   $("bT").textContent=sc==="surah"?sn(lo)+(lo===hi?"":TR(" ถึง "," to ")+sn(hi)):title();
   $("bN").textContent=TR("A4 "+fmt(n)+" แผ่น"+(isBook()?" หน้า-หลัง":""),fmt(n)+" A4"+(isBook()?", both sides":""));
   /* what each optional setting is now */
-  $("vSize").textContent={full:TR("เต็มแผ่น","Full sheet"),orig:TR("ขอบเท่าเล่มจริง","Margins as in the book"),fit:TR("กรอบอยู่กลาง","Centred")}[cropMode()];
-  $("vCopies").textContent=c===1?TR("ไม่ซ้ำ","Once"):TR(c+" รอบ",c+" times");
   const dk=radioVal("design"),pk=radioVal("pal");
   if(DESIGNS[dk]){$("dsNow").textContent=TR(DESIGNS[dk].th,DESIGNS[dk].en);$("palNow").textContent=TR(PAL[pk].th,PAL[pk].en);}
-  $("vLang").textContent=val("clang")==="en"?"English":"ไทย";$("oLang").hidden=!cv;
   const cb=$("covBig"),ck=cv+LANG;if(cb.dataset.k!==ck){cb.dataset.k=ck;cb.innerHTML=cv?pgHTML("C"):"";lastCovSig="";}
   $("covSw").setAttribute("aria-checked",String(!!cv));$("covSwL").textContent=cv?TR("ใส่ปก","With cover"):TR("ไม่ใส่ปก","No cover");
-  if(!nameTouched)$("fname").value=suggest();
-  $("vName").textContent=nameTouched?$("fname").value:TR("ตั้งให้อัตโนมัติ","Automatic");
   coverRefresh();goLabel();printGuide();
   if(pl.length>MAXPAGES)say(overMax(),"err");else say("");
 }
@@ -951,6 +927,7 @@ const PAL={
  navy:{th:"กรมท่า",en:"Navy",dark:1,bg:"#15234b",bg2:"#0e1837",deep:"#091129",mid:"#4b68b2",light:"#dfe6f7",gold:"#e0bc66",paper:"#f7f2e1",ink:"#f7f0dc",acc:"#e6c677",pp:{paper:"#f7f2e1",ink:"#14213f",acc:"#7f6420"}},
  teal:{th:"เขียวเข้ม",en:"Deep green",dark:1,bg:"#0f3d3f",bg2:"#0a2b2d",deep:"#061b1d",mid:"#2e8079",light:"#d9efe8",gold:"#e0ba60",paper:"#f7f2df",ink:"#f7f1dd",acc:"#e8c874",pp:{paper:"#f7f2df",ink:"#0d3234",acc:"#7a5f18"}},
  burgundy:{th:"แดงเลือดนก",en:"Burgundy",dark:1,bg:"#6a1c26",bg2:"#4a111a",deep:"#340b12",mid:"#b04d57",light:"#f6dede",gold:"#e4c172",paper:"#faf1e3",ink:"#fbf0dc",acc:"#ebcb82",pp:{paper:"#faf1e3",ink:"#4a1218",acc:"#82601a"}},
+ peach:{th:"พีช",en:"Peach",dark:0,bg:"#fbd8c2",bg2:"#f2b593",deep:"#99482a",mid:"#dd8b63",light:"#fff1e8",gold:"#b5853a",paper:"#fffcf9",ink:"#4c2615",acc:"#99482a"},
  rainbow:{th:"สายรุ้ง",en:"Rainbow",dark:0,bg:"#e4d3ee",bg2:"#d3bfe6",deep:"#6f4a8e",mid:"#b184c6",light:"#fbf2fb",gold:"#b08c48",paper:"#fffdfe",ink:"#37244d",acc:"#6f4a8e",
   swbg:"linear-gradient(135deg,#f6c7da,#dcc9f0 40%,#c3d8f3 70%,#f7eac1)",fx:{stops:["#f6bcd3","#e4bfe8","#c5c7f2","#bcd7f5","#e9f1fa","#f8d0cf","#f7e3b8"],cyc:0,glit:1,sheen:.55,shade:.16,paper:.3}},
  holo:{th:"โฮโลแกรม",en:"Holographic",dark:0,bg:"#d5dcea",bg2:"#bcc7dc",deep:"#34456f",mid:"#8a9cc0",light:"#f3f6fb",gold:"#7d8bb0",paper:"#fdfeff",ink:"#1d2748",acc:"#34456f",
@@ -959,7 +936,7 @@ const PAL={
   swbg:"linear-gradient(135deg,#f7efe5,#e8d9c9 55%,#f4ebe0)",fx:{soft:1,freq:1.7,stops:["#f6ebdd","#e9d6c1","#f2dcd4","#e4d9e2","#f3e4d2","#e5cfb5","#f6ebdd"],cyc:0,glit:0,sheen:.18,shade:0,paper:.22,lustre:[[.25,.15,.75,.55],[.8,.65,.7,.4],[.3,.95,.6,.35]]}},
  noir:{th:"ดำทอง",en:"Black & gold",dark:1,bg:"#17150f",bg2:"#0d0c09",deep:"#070605",mid:"#8f6d2e",light:"#f1e2b3",gold:"#e1b358",paper:"#f4ecd6",ink:"#f6e8bd",acc:"#e6bd66",pp:{paper:"#f4ecd6",ink:"#1b1912",acc:"#7a5a16"}}
 };
-const PAL_ORDER=["rose","lilac","sky","mint","sage","butter","rainbow","holo","pearl","olive","navy","teal","burgundy","noir"];
+const PAL_ORDER=["rose","lilac","sky","mint","sage","butter","peach","rainbow","holo","pearl","olive","navy","teal","burgundy","noir"];
 const DESIGNS={
  classic:{th:"ตราทอง",en:"Gold crest",medal:"ogive"},
  rug:{th:"พรมดอกไม้",en:"Floral rug",medal:"wreath"},
@@ -1825,14 +1802,17 @@ $("pickFrom").addEventListener("click",()=>openPicker("from"));
 $("pickTo").addEventListener("click",()=>openPicker("to"));
 $("pkQ").addEventListener("input",()=>{fillPicker();$("pkL").scrollTop=0;});
 $("pkQ").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const b=$("pkL").querySelector(".pr");if(b&&$("pkQ").value.trim())b.click();else $("pkQ").blur();}});
-$("pkL").addEventListener("click",e=>{const b=e.target.closest(".pr");if(!b)return;choose(pkFor,+b.dataset.v);$("picker").close();});
+$("pkL").addEventListener("click",e=>{const b=e.target.closest(".pr");if(!b)return;choose(pkFor,+b.dataset.v);$("picker").close();if(!$("multi").checked||pkFor==="to")glide("t2",160);});
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+/* after a choice, glide to the next step */
+function glide(id,wait){setTimeout(()=>$(id).closest("section,aside").scrollIntoView({behavior:calm.matches?"auto":"smooth",block:MQ.matches?"nearest":"start"}),wait||0);}
 function choose(which,v){
   $(which).value=v;
   if(+$("to").value<+$("from").value)$(which==="from"?"to":"from").value=v;
   updateScopeUI();render();
 }
 const FAV={surah:[1,18,36,67],juz:[1,29,30]};
-$("fav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("multi").checked=false;choose("from",+b.dataset.v);});
+$("fav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("multi").checked=false;choose("from",+b.dataset.v);glide("t2",260);});
 $("multiBtn").addEventListener("click",()=>{
   const m=$("multi");m.checked=!m.checked;$("to").value=$("from").value;updateScopeUI();render();
   if(m.checked)openPicker("to");
@@ -1875,15 +1855,15 @@ $("cust").addEventListener("input",e=>{
   if(v>=1){document.querySelectorAll('input[name="copies"]').forEach(r=>{r.checked=(+r.value===v);});render();}
 });
 $("cust").addEventListener("blur",()=>{const v=parseInt($("cust").value,10);if(!(v>=1&&v<=500)||String(v)!==$("cust").value)setCopies(v);});
-for(const id of ["cust","pFrom","pTo","fname"])$(id).addEventListener("focus",e=>{const t=e.target;setTimeout(()=>{try{t.select();}catch(_){}},0);});
+for(const id of ["cust","pFrom","pTo"])$(id).addEventListener("focus",e=>{const t=e.target;setTimeout(()=>{try{t.select();}catch(_){}},0);});
 for(const id of ["pFrom","pTo"]){
   $(id).addEventListener("input",e=>{digits(e.target);render();});
   $(id).addEventListener("blur",()=>{const [p,q]=pageRange();$("pFrom").value=p;$("pTo").value=q;render();});
 }
-$("fname").addEventListener("input",()=>{nameTouched=true;render();});
-$("fname").addEventListener("blur",()=>{if(!$("fname").value.trim()){nameTouched=false;render();}});
 $("owner").addEventListener("input",()=>render());
-$("bsum").addEventListener("click",()=>$("proof").scrollIntoView({behavior:"smooth",block:"start"}));
+$("bsum").addEventListener("click",()=>glide("t4"));
+for(const [id,to] of [["pTo","t2"],["owner","t4"]])$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.target.blur();glide(to,120);}});
+$("pFrom").addEventListener("keydown",e=>{if(e.key==="Enter")$("pTo").focus();});
 $("order").addEventListener("submit",e=>e.preventDefault());
 $("covBig").addEventListener("click",()=>{setCur(0);openViewer();});
 document.addEventListener("change",ev=>{
@@ -1897,6 +1877,7 @@ document.addEventListener("change",ev=>{
   if(t.name==="copies"){setCopies(+t.value);return;}
   if(t.name==="pal"||t.name==="clang")drawThumbs();
   updateScopeUI();render();
+  if(t.name==="layout")glide("t3",420);else if(t.name==="scope"&&t.value==="all")glide("t2",260);
   if(MQ.matches&&["pal","design","clang"].includes(t.name))setCur(0); /* on wide screens the desk shows the cover being chosen */
 });
 
@@ -1934,7 +1915,7 @@ function fillGate(){
 
 /* ---------- making the file: one window from start to finish ---------- */
 let blobUrl=null,ready=null,stopped=false;
-const jobKey=()=>JSON.stringify([covSig(),sig,[...off],copies(),$("arrange").hidden?"":val("arr"),$("fname").value]);
+const jobKey=()=>JSON.stringify([covSig(),sig,[...off],copies(),$("arrange").hidden?"":val("arr")]);
 function goLabel(){$("go").textContent=APP?TR("เปิดใน "+BR+" เพื่อโหลด","Open in "+BR):ready&&ready.key===jobKey()?TR("ดูไฟล์ที่ทำแล้ว","See your file"):TR("ดาวน์โหลด PDF","Download PDF");}
 function setWork(f,t){$("prog").style.width=f+"%";$("pct").textContent=Math.round(f)+"%";if(t)$("wk").textContent=t;}
 function stage(st){
@@ -1972,9 +1953,13 @@ document.addEventListener("click",e=>{const x=e.target.closest(".shop");if(x)cop
 function setReady(name,data){
   if(blobUrl)URL.revokeObjectURL(blobUrl);
   blobUrl=URL.createObjectURL(data);
-  let file=null;try{const f=new File([data],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]}))file=f;}catch(_){}
-  ready={key:jobKey(),name,data,file,saved:false};
+  ready={key:jobKey(),name,data,file:asFile(name,data),saved:false};
 }
+function asFile(name,data){try{const f=new File([data],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]}))return f;}catch(_){}return null;}
+const editName=on=>{$("fname").hidden=!on;$("dnF").hidden=on;$("dnRen").parentNode.hidden=on;};
+$("dnRen").addEventListener("click",()=>{$("fname").value=ready.name.replace(/\.pdf$/,"");editName(true);$("fname").focus();});
+$("fname").addEventListener("blur",()=>{if($("fname").value.trim())ready.name=cleanName($("fname").value);ready.file=asFile(ready.name,ready.data);$("dnF").textContent=ready.name;editName(false);});
+$("fname").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("fname").blur();}});
 /* saving waits for a tap: phones block a download that starts by itself, and the tap tells people that the file is theirs now */
 $("dnSave").addEventListener("click",()=>{
   const a=$("dlink");a.href=blobUrl;a.download=ready.name;a.click();
@@ -1988,7 +1973,7 @@ $("go").addEventListener("click",async()=>{
   if(APP){fillGate();$("gate").showModal();return;}
   if(ready&&ready.key===jobKey()){stage("ready");$("done").showModal();return;}
   if(busy)return;
-  const units=realUnits().filter(u=>!off.has(ukey(u))),items=plan(units,copies(),$("arrange").hidden?"group":val("arr")),name=cleanName($("fname").value);
+  const units=realUnits().filter(u=>!off.has(ukey(u))),items=plan(units,copies(),$("arrange").hidden?"group":val("arr")),name=cleanName(suggest());
   if(items.length>MAXPAGES){say(overMax(),"err");return;}
   busy=true;stopped=false;say("");stage("work");setWork(2,TR("กำลังโหลดหน้าอัลกุรอาน","Getting the pages"));$("done").showModal();
   let err="",lock=null;
