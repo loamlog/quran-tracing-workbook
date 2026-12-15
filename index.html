@@ -118,8 +118,8 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .cnt input{margin:0;height:44px;padding:0 4px;font-size:1.2rem}
 .sb{height:44px;border-radius:50%;background:var(--soft);color:var(--green);font-size:1.7rem;line-height:1;font-weight:500}
 .sb:hover{background:var(--wash)}
-.quick{display:flex;flex-wrap:wrap;gap:7px}
-.quick span{display:flex;align-items:center;justify-content:center;min-width:54px;height:44px;border-radius:999px;background:var(--soft);font-family:var(--f-num);font-weight:700}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.quick span{display:flex;align-items:center;justify-content:center;height:48px;border-radius:13px;background:var(--soft);font-family:var(--f-num);font-weight:700;font-size:1.12rem}
 .quick input:checked+span{background:var(--green);color:var(--on-green)}
 /* cover */
 .t2{grid-template-columns:1fr 1fr}
@@ -147,7 +147,13 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .mini2.dk{background:var(--desk2);margin-bottom:10px}.mini2.dk span{color:var(--dink2);min-height:42px;padding:3px 6px}.mini2.dk input:checked+span{background:var(--gbtn);color:var(--ongold);box-shadow:none}
 .lr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px}#covSet .lr .lab{margin:0}.lg span{min-height:36px;font-size:.86rem}
 .rep{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.rep .lab{margin:0}
-#many{display:grid;gap:8px;margin-top:8px}
+.rsay{margin-top:10px;color:var(--green);font-weight:500;font-size:.94rem}
+#arrange{margin-top:14px;}#arrange .lab{margin:0}#arrange{scroll-margin-bottom:120px}.arrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:7px}
+.arrs label{position:relative}.arrs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.arrs span{display:flex;flex-direction:column;align-items:center;gap:9px;height:100%;padding:13px 6px 11px;border-radius:15px;background:var(--soft);text-align:center;font-size:.92rem;line-height:1.4}
+.arrs b{font-weight:500}.arrs input:checked+span{background:var(--wash);box-shadow:inset 0 0 0 2.5px var(--green)}.arrs input:checked+span b{font-weight:600}
+.arrs input:focus-visible+span{outline:3px solid var(--gold,#c9a55a);outline-offset:2px}
+.sq{display:flex;gap:4px;font-style:normal}.sq u{display:grid;place-items:center;width:25px;height:34px;border-radius:3px;background:#fffefa;color:#12392a;text-decoration:none;font-family:var(--f-num);font-weight:700;font-size:.9rem;box-shadow:0 1px 3px rgba(20,36,27,.28)}.sq u.b{background:#e9cf8e}
 /* printing styles as pictures */
 .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .look{position:relative;display:block}
@@ -264,7 +270,7 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .zoom{display:flex;gap:4px}.zoom button,.ghost{padding:0 11px;font-size:.93rem;white-space:nowrap;min-height:48px}
 .zoom button[aria-pressed="true"]{background:var(--gbtn);color:var(--ongold)}
 .vstage{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;overscroll-behavior:contain;background:var(--desk2)}
-@media (max-width:340px){.lede{display:none}}
+@media (max-width:340px){.sq{gap:3px}.sq u{width:21px;height:29px}.lede{display:none}}
 @media (max-width:380px){.mast{padding-inline:12px 6px}.mi{flex-wrap:nowrap;gap:8px}.logo{width:40px;height:40px}.mt{min-width:0}.tools{flex:none}.tool{min-width:36px;padding-inline:4px}h1{font-size:min(1.14rem,4.7vw)}.go{padding:0 14px;font-size:1rem}.tabs span{font-size:.92rem}}
 @media (min-width:700px){
 .dlg{width:560px;margin:auto;border-radius:22px}
@@ -358,22 +364,28 @@ input::placeholder{color:var(--ink2);opacity:.85}
 <label class="look"><input type="radio" name="layout" value="one"><span><i class="pic" id="picOne"></i><b data-en="1 page">1 หน้า</b><small data-en="1 page a sheet, one side">แผ่นละ 1 หน้า<br>พิมพ์หน้าเดียว</small><em id="nOne"></em></span></label>
 <label class="look"><input type="radio" name="layout" value="two"><span><i class="pic" id="picTwo"></i><b data-en="2 pages">2 หน้า</b><small data-en="2 pages a sheet, sideways">แผ่นละ 2 หน้า<br>กระดาษแนวนอน</small><em id="nTwo"></em></span></label>
 </div>
-<div class="rep"><span class="lab" id="repL" data-en="Rounds of practice">ฝึกทั้งหมดกี่รอบ</span><div class="cnt">
-<button type="button" class="sb" id="cMinus" aria-label="ลดจำนวน" data-en-aria="Fewer">−</button>
-<input id="cust" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="1" aria-label="จำนวนรอบ 1 ถึง 500" data-en-aria="Rounds, 1 to 500">
-<button type="button" class="sb" id="cPlus" aria-label="เพิ่มจำนวน" data-en-aria="More">+</button>
-</div></div>
-<div id="many" hidden><div class="quick" role="radiogroup" aria-label="เลือกจำนวนแบบเร็ว" data-en-aria="Quick choices">
-<label><input type="radio" name="copies" value="1" checked><span>1</span></label><label><input type="radio" name="copies" value="10"><span>10</span></label><label><input type="radio" name="copies" value="20"><span>20</span></label><label><input type="radio" name="copies" value="50"><span>50</span></label><label><input type="radio" name="copies" value="100"><span>100</span></label>
+</section>
+
+<section class="step" aria-labelledby="tr">
+<h2 class="sh" id="tr"><svg class="no" viewBox="0 0 44 44" aria-hidden="true"><use href="#ros"/><text x="22" y="28">3</text></svg><span data-en="Repeat how many times?">เขียนซ้ำกี่รอบ</span></h2>
+<div class="quick" role="radiogroup" aria-labelledby="tr">
+<label><input type="radio" name="copies" value="1" checked><span>1</span></label><label><input type="radio" name="copies" value="5"><span>5</span></label><label><input type="radio" name="copies" value="10"><span>10</span></label><label><input type="radio" name="copies" value="20"><span>20</span></label><label><input type="radio" name="copies" value="50"><span>50</span></label>
 </div>
-<div class="mini2" id="arrange" hidden role="radiogroup" aria-label="เรียงแผ่น" data-en-aria="Order of the sheets">
-<label><input type="radio" name="arr" value="group" checked><span data-en="Same page together">หน้าเดิมติดกัน<small>1 1 2 2 3 3</small></span></label>
-<label><input type="radio" name="arr" value="cycle"><span data-en="Whole set, then again">ครบชุดแล้ววนใหม่<small>1 2 3 1 2 3</small></span></label>
+<div class="rep"><span class="lab" id="repL" data-en="Or set your own">หรือกำหนดเอง</span><div class="cnt">
+<button type="button" class="sb" id="cMinus" aria-label="ลดจำนวนรอบ" data-en-aria="Fewer">−</button>
+<input id="cust" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="1" aria-label="เขียนซ้ำกี่รอบ 1 ถึง 500" data-en-aria="Times, 1 to 500">
+<button type="button" class="sb" id="cPlus" aria-label="เพิ่มจำนวนรอบ" data-en-aria="More">+</button>
+</div></div>
+<p class="rsay" id="repSay" aria-live="polite"></p>
+<div id="arrange" hidden><p class="lab" data-en="Order of the sheets">เรียงแผ่นแบบไหน</p>
+<div class="arrs" role="radiogroup" aria-label="เรียงแผ่นแบบไหน" data-en-aria="Order of the sheets">
+<label><input type="radio" name="arr" value="group" checked><span><i class="sq" aria-hidden="true"><u>1</u><u>1</u><u class="b">2</u><u class="b">2</u></i><b data-en="Same one, over and over">ซ้ำแผ่นเดิมติดกัน</b></span></label>
+<label><input type="radio" name="arr" value="cycle"><span><i class="sq" aria-hidden="true"><u>1</u><u class="b">2</u><u>1</u><u class="b">2</u></i><b data-en="All of it, then again">จบครบแล้วเริ่มใหม่</b></span></label>
 </div></div>
 </section>
 
 <section class="step" aria-labelledby="t3">
-<div class="sh"><h2 id="t3"><svg class="no" viewBox="0 0 44 44" aria-hidden="true"><use href="#ros"/><text x="22" y="28">3</text></svg><span data-en="Cover">ปก</span></h2>
+<div class="sh"><h2 id="t3"><svg class="no" viewBox="0 0 44 44" aria-hidden="true"><use href="#ros"/><text x="22" y="28">4</text></svg><span data-en="Cover">ปก</span></h2>
 <button type="button" class="sw1" id="covSw" role="switch" aria-checked="true"><span id="covSwL"></span><i></i></button></div>
 <input type="radio" name="cover" value="on" checked hidden><input type="radio" name="cover" value="off" hidden>
 <div id="covSet">
@@ -521,6 +533,12 @@ function plan(units,c,arr,mode=val("layout")){
   if(cv)out.push(COVERU);
   if(!book){out.push(...seq);if(cv&&mode!=="two")out.push(COVERB);return out;}
   if(cv)B();
+  if(arr==="group"&&units.length>1&&c>1){ /* the same sheet again and again: whole leaves repeat, so fronts and backs still match */
+    const lf=[];for(const u of units){if((lf.length%2===0)!==(u.p%2===0))lf.push(null);lf.push(u);}if(lf.length%2)lf.push(null);
+    for(let i=0;i<lf.length;i+=2)for(let k=0;k<c;k++)for(const u of [lf[i],lf[i+1]])if(u)out.push(u);else B();
+    if(cv){B();out.push(COVERB);}
+    return out;
+  }
   const leaf=units.length>1||c===1; /* many rounds of a single page simply fill both sides */
   for(const u of seq){if(leaf&&(out.length%2===0)!==(u.p%2===0))B();out.push(u);}
   if(cv){if(out.length%2)B();B();out.push(COVERB);}
@@ -599,6 +617,8 @@ function pageRange(){
   a=clamp(a,1,604);b=clamp(b,1,604);return a<=b?[a,b]:[b,a];
 }
 function range(){const s=val("scope");return s==="all"?[1,604]:s==="page"?pageRange():selRange();}
+/* order of repeated sheets: as a book the whole set runs again, loose sheets repeat one by one, until the person chooses */
+let arrPick="";const arrOf=(m=val("layout"))=>arrPick||(m==="book"?"cycle":"group");
 function copies(){const c=parseInt($("cust").value,10);return c>=1?Math.min(500,c):1;}
 const pgs=(p,q)=>TR("หน้า ",q>p?"Pages ":"Page ")+p+(q>p?"–"+q:"");
 /* plain name of the choice: shown in the desk, in the download bar and in the file name */
@@ -831,16 +851,17 @@ function render(){
     if(!was&&isBook())for(let g=1;g<grpN();g++){const m=inGrp(g);if(m.length===2&&m.every(i=>!curUnits[i].cover&&!curUnits[i].blank)){cur=m[1];break;}}
     buildRail();showProof();
   }
-  const on=realUnits().filter(u=>!off.has(ukey(u))),pl=plan(on,c,"cycle"),n=sheetsOf(pl);
-  $("arrange").hidden=!(on.length>1&&c>1&&!isBook());$("many").hidden=c<2;
+  const on=realUnits().filter(u=>!off.has(ukey(u))),pl=plan(on,c,arrOf()),n=sheetsOf(pl);
+  $("arrange").hidden=!(on.length>1&&c>1);document.querySelector('input[name="arr"][value="'+arrOf()+'"]').checked=true;
+  $("repSay").textContent=c>1?TR("เขียนได้หน้าละ "+fmt(c)+" ครั้ง ใช้ A4 "+fmt(n)+" แผ่น","Every page "+fmt(c)+" times, on "+fmt(n)+" A4 sheets"):TR("เขียนได้หน้าละครั้งเดียว ใช้ A4 "+fmt(n)+" แผ่น","Every page once, on "+fmt(n)+" A4 "+(n===1?"sheet":"sheets"));
   /* desk and bar */
   const sc=val("scope"),[lo,hi]=sc==="surah"||sc==="juz"?lohi():[0,0],mb=Math.round(netMB(on.map(u=>u.k)));
   const both=isBook()?TR(" พิมพ์หน้า-หลัง",", both sides"):"",skip=realUnits().length-on.length;
-  const inside=(sc==="page"&&!isTwo()?pgs(p,q):pgs(...printedRange()))+(c>1?" × "+c:"")+(skip?TR(" (ข้าม "+skip+")"," (skipping "+skip+")"):"");
+  const inside=(sc==="page"&&!isTwo()?pgs(p,q):pgs(...printedRange()))+(c>1?TR(" เขียนซ้ำ "+fmt(c)+" รอบ"," × "+c):"")+(skip?TR(" (ข้าม "+skip+")"," (skipping "+skip+")"):"");
   $("sumTxt").innerHTML="<b>"+(cv===2?[TR("ปกหน้า","Front cover"),inside,TR("ปกหลัง","back cover")]:cv?[TR("ปก","Cover"),inside]:[inside]).map(x=>"<span>"+x+"</span>").join(" + ")+"</b><span>"+TR("กระดาษ A4 "+fmt(n)+" แผ่น"+both,fmt(n)+" A4 "+(n===1?"sheet":"sheets")+both)+"</span> · <span>"+TR("ใช้เน็ตราว "+mb+" MB","about "+mb+" MB of data")+"</span>";
-  for(const [id,m] of [["nBook","book"],["nOne","one"],["nTwo","two"]]){const k=sheetsOf(plan(unitsFor(p,q,m),c,"cycle",m),m);$(id).textContent=TR(fmt(k)+" แผ่น",fmt(k)+(k===1?" sheet":" sheets"));}
+  for(const [id,m] of [["nBook","book"],["nOne","one"],["nTwo","two"]]){const k=sheetsOf(plan(unitsFor(p,q,m),c,arrOf(m),m),m);$(id).textContent=TR(fmt(k)+" แผ่น",fmt(k)+(k===1?" sheet":" sheets"));}
   const lk=p+"-"+q;if(drawLooks.k!==lk){drawLooks.k=lk;drawLooks(p,q);}
-  $("bT").textContent=sc==="surah"?sn(lo)+(lo===hi?"":TR(" ถึง "," to ")+sn(hi)):title();
+  $("bT").textContent=sc==="surah"?sn(lo)+(lo===hi?"":TR(" ถึง "," to ")+sn(hi)):title();if(c>1)$("bT").textContent+=" × "+fmt(c);
   $("bN").textContent=TR("A4 "+fmt(n)+" แผ่น"+(isBook()?" หน้า-หลัง":""),fmt(n)+" A4"+(isBook()?", both sides":""));
   /* what each optional setting is now */
   const dk=radioVal("design"),pk=radioVal("pal");
@@ -1874,10 +1895,11 @@ document.addEventListener("change",ev=>{
     else if(t.value!=="all")fillSelects();
     $("multi").checked=false;lastScope=t.value;
   }
-  if(t.name==="copies"){setCopies(+t.value);return;}
+  if(t.name==="copies"){setCopies(+t.value);if($("arrange").hidden)glide("t3",420);else $("arrange").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return;}
+  if(t.name==="arr")arrPick=t.value;
   if(t.name==="pal"||t.name==="clang")drawThumbs();
   updateScopeUI();render();
-  if(t.name==="layout")glide("t3",420);else if(t.name==="scope"&&t.value==="all")glide("t2",260);
+  if(t.name==="layout")glide("tr",420);else if(t.name==="arr")glide("t3",420);else if(t.name==="scope"&&t.value==="all")glide("t2",260);
   if(MQ.matches&&["pal","design","clang"].includes(t.name))setCur(0); /* on wide screens the desk shows the cover being chosen */
 });
 
@@ -1915,7 +1937,7 @@ function fillGate(){
 
 /* ---------- making the file: one window from start to finish ---------- */
 let blobUrl=null,ready=null,stopped=false;
-const jobKey=()=>JSON.stringify([covSig(),sig,[...off],copies(),$("arrange").hidden?"":val("arr")]);
+const jobKey=()=>JSON.stringify([covSig(),sig,[...off],copies(),$("arrange").hidden?"":arrOf()]);
 function goLabel(){$("go").textContent=APP?TR("เปิดใน "+BR+" เพื่อโหลด","Open in "+BR):ready&&ready.key===jobKey()?TR("ดูไฟล์ที่ทำแล้ว","See your file"):TR("ดาวน์โหลด PDF","Download PDF");}
 function setWork(f,t){$("prog").style.width=f+"%";$("pct").textContent=Math.round(f)+"%";if(t)$("wk").textContent=t;}
 function stage(st){
@@ -1973,7 +1995,7 @@ $("go").addEventListener("click",async()=>{
   if(APP){fillGate();$("gate").showModal();return;}
   if(ready&&ready.key===jobKey()){stage("ready");$("done").showModal();return;}
   if(busy)return;
-  const units=realUnits().filter(u=>!off.has(ukey(u))),items=plan(units,copies(),$("arrange").hidden?"group":val("arr")),name=cleanName(suggest());
+  const units=realUnits().filter(u=>!off.has(ukey(u))),items=plan(units,copies(),arrOf()),name=cleanName(suggest());
   if(items.length>MAXPAGES){say(overMax(),"err");return;}
   busy=true;stopped=false;say("");stage("work");setWork(2,TR("กำลังโหลดหน้าอัลกุรอาน","Getting the pages"));$("done").showModal();
   let err="",lock=null;
