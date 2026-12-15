@@ -2,6 +2,10 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<script>
+/* LINE's own browser cannot save files. LINE opens a link in Chrome or Safari when it carries this mark, so send visitors there at once. */
+(function(){var l=location;if(/\bLine\//i.test(navigator.userAgent)&&!/[?&]openExternalBrowser=1/.test(l.search))l.replace(l.origin+l.pathname+(l.search?l.search+"&":"?")+"openExternalBrowser=1"+l.hash);})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ชุดฝึกเขียนอัลกุรอาน</title>
 <meta name="description" content="เลือกซูเราะฮ์ แล้วดาวน์โหลดแบบฝึกเขียนตามรอยมุศฮัฟมะดีนะฮ์ไปพิมพ์ ใช้ฟรี ไม่ต้องสมัครสมาชิก">
@@ -93,12 +97,16 @@ input[type=text],input[type=search]{width:100%;height:56px;padding:0 16px;border
 input::placeholder{color:var(--ink2);opacity:.85}
 .pgin input,.cnt input{text-align:center;font-family:var(--f-num);font-weight:700;font-size:1.4rem;margin-top:6px}
 /* optional settings: one row each, showing what is set now */
-.opts{border-top:1px solid var(--line)}
-.opts details{border-bottom:1px solid var(--line)}
-.opts summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 2px;cursor:pointer;list-style:none}
-.opts summary::-webkit-details-marker{display:none}
-.opts summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px 2px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
-.opts details[open] summary::after{transform:rotate(225deg);margin-bottom:-5px}
+.more{margin-top:24px;border-radius:16px;background:var(--soft);padding:0 16px}
+.more>.opts{padding-bottom:6px}
+.more .ch>span,.more .sb,.more .quick span{background:var(--bg)}
+.more .ch input:checked+span{background:var(--wash)}.more .quick input:checked+span{background:var(--green)}
+.more summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 2px;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more>summary::after,.opts summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px 2px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.more[open]>summary::after,.opts details[open] summary::after{transform:rotate(225deg);margin-bottom:-5px}
+.more[open]>summary .ov{visibility:hidden}
+.opts details{border-top:1px solid var(--line)}
 .ol{font-weight:600;flex:none}
 .ov{flex:1;min-width:0;text-align:right;color:var(--ink2);font-size:.93rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .od{padding:4px 0 24px}
@@ -128,16 +136,23 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .quick span{display:flex;align-items:center;justify-content:center;min-width:54px;height:44px;border-radius:999px;background:var(--soft);font-family:var(--f-num);font-weight:700}
 .quick input:checked+span{background:var(--green);color:var(--on-green)}
 /* cover */
-.dsg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.t2{grid-template-columns:1fr 1fr}
+.covbig{display:flex;justify-content:center;gap:14px;width:100%;margin-top:16px;padding:0;cursor:zoom-in}
+.covbig>span{flex:0 1 190px;min-width:0}.covbig>span:only-child{flex-basis:340px}
+.covbig .pg{width:100%;border-radius:5px;box-shadow:0 14px 26px -16px rgba(20,36,27,.75),0 0 0 1px var(--line)}
+.covbig em{display:block;margin-top:7px;font-style:normal;font-size:.86rem;color:var(--ink2)}
+.now{font-weight:500;color:var(--green);margin-left:4px}
+.dsg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:420px}
 .dt,.sw{position:relative;display:block}
 .dtc{display:block;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .dtc canvas{display:block;width:100%;height:auto;aspect-ratio:.7071;background:var(--soft)}
 .dt input:checked+.dtc{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--green)}
-.dt em,.sw em{display:block;margin-top:8px;text-align:center;font-style:normal;font-size:.82rem;line-height:1.3;font-weight:500}
-.dt input:checked~em,.sw input:checked~em{font-weight:700;color:var(--green)}
-.swg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:14px 6px}
-.swc{display:block;width:44px;height:44px;margin:0 auto;border-radius:50%;background:var(--g,var(--a));box-shadow:inset 0 0 0 2.5px var(--b)}
+.dt em,.sw em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.swg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 4px;max-width:420px}
+.sw{min-height:46px;display:grid;place-items:center}
+.swc{display:block;width:40px;height:40px;border-radius:50%;background:var(--g,var(--a));box-shadow:inset 0 0 0 2.5px var(--b)}
 .sw input:checked+.swc{box-shadow:inset 0 0 0 2.5px var(--b),0 0 0 3px var(--bg),0 0 0 6px var(--green)}
+#covSet .lab{margin:20px 0 10px}
 .foot{padding:24px 18px 8px;text-wrap:balance;font-size:.86rem;color:var(--ink2);text-align:center}
 /* preview desk */
 .desk{width:calc(100% - 20px);background:var(--desk);color:var(--dink);border-radius:22px;padding:22px 16px 18px}
@@ -147,6 +162,8 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .dar{font-family:var(--f-ar);font-size:1.4rem;font-weight:400;color:var(--gbtn);margin-left:6px;line-height:1.2}
 .sumtxt{color:var(--dink2);font-size:.92rem;line-height:1.55}
 .dh{margin-bottom:14px}
+.comp{display:block;color:var(--dink);margin-top:2px}.comp b{font-weight:600;white-space:nowrap}.sumtxt small{font-size:.86rem}
+.rw{min-width:0}.rcap{font-size:.86rem;color:var(--dink2);margin:2px 0 6px}
 .pbody{display:grid;gap:10px;min-width:0}
 .pcol{display:flex;flex-direction:column;gap:8px;min-width:0}
 .pstage{position:relative;display:flex;padding:12px;background:var(--desk2);border-radius:14px;overflow:hidden;min-height:120px;cursor:zoom-in}
@@ -174,6 +191,7 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .rt em{font-style:normal;font-size:.78rem;line-height:1.2}
 .rt.cur{background:var(--gbtn);color:var(--ongold)}.rt.cur em{font-weight:700}
 .rt.off .rp{opacity:.25}.rt.off em{text-decoration:line-through}
+.rail.book{direction:rtl;gap:0}.rail.book .rt{padding:5px 1px;border-radius:0;margin:0}.rail.book .rt:nth-child(odd){margin-left:12px;padding-left:5px;border-radius:9px 0 0 9px}.rail.book .rt:nth-child(even){padding-right:5px;border-radius:0 9px 9px 0}.rail.book .rt:first-child{border-radius:9px;padding:5px}
 .rmore{flex:none;align-self:center;min-height:52px;padding:0 14px;border-radius:12px;background:var(--desk2);color:var(--dink);font-size:.9rem}
 /* download bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--desk);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 24px -14px rgba(0,0,0,.5)}
@@ -224,7 +242,6 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .zoom button[aria-pressed="true"]{background:var(--gbtn);color:var(--ongold)}
 .vstage{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;overscroll-behavior:contain;background:var(--desk2)}
 @media (max-width:380px){.go{padding:0 14px;font-size:1rem}.tabs span{font-size:.92rem}}
-@media (max-width:560px){.dsg{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}}
 @media (min-width:700px){
 .dlg{width:560px;margin:auto;border-radius:22px}
 .picker[open]{height:min(760px,calc(100dvh - 60px))}
@@ -237,12 +254,33 @@ input::placeholder{color:var(--ink2);opacity:.85}
 .pbody{flex:1;min-height:0;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px}
 .pbody.norail{grid-template-columns:minmax(0,1fr)}
 .pcol{min-height:0}.pstage{flex:1 1 0;min-height:0}
-.rail{flex-direction:column;overflow:hidden auto;width:84px;order:-1;align-items:center}
-.rt{--tw:50px}.rt.two{--tw:33px}
+.rw{order:-1;display:flex;flex-direction:column;min-height:0;width:132px}
+.rail{flex:1;min-height:0;flex-direction:column;overflow:hidden auto;align-items:center}
+.rail.book{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:8px 0}
+.rail.book .rt:first-child{grid-column:2}.rail.book .rt:nth-child(odd){margin:0}.rail.book .rmore{grid-column:1/3}
+.rt{--tw:50px}.rt.two{--tw:48px}
 .bar{position:static;background:none;box-shadow:none;padding:12px 0 0}
 .bar-in,.msg,.track{max-width:none}.bsum{display:none}.go{flex:1;min-height:62px;font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* building, saving and finding the file */
+.blank{position:absolute;inset:0;display:grid;place-items:center;color:#6d7a70;font-size:1rem}
+.rt .blank{font-size:0}
+.dnb p{line-height:1.6}
+[data-st=work] .st-ready,[data-st=ready] .st-work{display:none}
+.big{font-family:var(--f-num);font-size:3.2rem;font-weight:500;line-height:1.1;text-align:center;margin:10px 0 12px;font-variant-numeric:lining-nums tabular-nums}
+.dnb .track{background:var(--soft);height:10px;border-radius:5px;margin-bottom:14px}.dnb .track i{background:var(--green)}
+.st-work{text-align:center}.st-work .alt{width:100%;margin-top:18px}
+.file{display:flex;align-items:center;gap:13px}
+.file svg{flex:none;width:38px;height:38px;fill:none;stroke:var(--green);stroke-width:1.5;stroke-linejoin:round}
+.file b{display:block;font-weight:600;line-height:1.45;word-break:break-word}.file small{color:var(--ink2);font-size:.9rem}
+.where{margin-top:14px;padding:13px 16px;border-radius:14px;background:var(--wash);line-height:1.6}
+.where:empty{display:none}.where b{display:block}
+.where .path{font-weight:600}
+.howp summary{min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--green);cursor:pointer}
+.dna .go,.dna .alt{width:100%}
+.done .go.again{background:var(--soft);color:var(--green);min-height:52px;font-weight:600;font-size:1rem}
+.sh2{padding-top:0}
 </style>
 </head>
 <body>
@@ -287,27 +325,45 @@ input::placeholder{color:var(--ink2);opacity:.85}
 </section>
 
 <section class="step" aria-labelledby="t2">
-<h2 class="sh" id="t2"><svg class="no" viewBox="0 0 44 44" aria-hidden="true"><use href="#ros"/><text x="22" y="28">2</text></svg><span><span data-en="Adjust it">ปรับแต่ง</span> <small data-en="optional, you can skip this">ข้ามได้ ถ้าไม่อยากปรับ</small></span></h2>
+<h2 class="sh" id="t2"><svg class="no" viewBox="0 0 44 44" aria-hidden="true"><use href="#ros"/><text x="22" y="28">2</text></svg><span data-en="Choose a cover">เลือกปก</span></h2>
+<div class="tabs t2" role="radiogroup" aria-labelledby="t2">
+<label><input type="radio" name="cover" value="on" checked><span data-en="With cover">ใส่ปก</span></label>
+<label><input type="radio" name="cover" value="off"><span data-en="No cover">ไม่ใส่ปก</span></label>
+</div>
+<div id="covSet">
+<button type="button" class="covbig" id="covBig" aria-label="ขยายดูปก" data-en-aria="Enlarge the cover"></button>
+<p class="lab"><span data-en="Colour">สีปก</span> <b class="now" id="palNow"></b></p>
+<div class="swg" id="palGrid" role="radiogroup" aria-label="สีปก" data-en-aria="Cover colour"></div>
+<p class="lab"><span data-en="Design">ลายปก</span> <b class="now" id="dsNow"></b></p>
+<div class="dsg" id="dsGrid" role="radiogroup" aria-label="ลายปก" data-en-aria="Cover design"></div>
+<label class="lab" for="owner" data-en="Name on the cover">ชื่อเจ้าของสมุด</label>
+<input id="owner" type="text" maxlength="30" placeholder="พิมพ์ชื่อ หรือเว้นไว้เขียนเอง" data-en-ph="Type a name, or leave blank" autocomplete="off" spellcheck="false">
+<input type="radio" name="aud" value="all" checked hidden>
+</div>
+</section>
+
+<details class="step more" id="more"><summary><span class="ol" data-en="More settings">ปรับแต่งเพิ่ม</span><span class="ov" id="vAll"></span></summary>
 <div class="opts">
-<details name="opt" id="oPaper"><summary><span class="ol" data-en="Page layout">จัดหน้ากระดาษ</span><span class="ov" id="vPaper"></span></summary>
+<details name="opt" id="oPaper"><summary><span class="ol" data-en="Printing">วิธีพิมพ์</span><span class="ov" id="vPaper"></span></summary>
 <div class="od">
-<div class="two" role="radiogroup" aria-label="หนึ่งแผ่นมีกี่หน้า" data-en-aria="Pages per sheet">
-<label class="ch col"><input type="radio" name="layout" value="one" checked><span><i class="sheet"><i></i></i><b data-en="1 page per sheet">แผ่นละ 1 หน้า</b><small data-en="Upright A4, larger letters">A4 แนวตั้ง ตัวใหญ่ เขียนง่าย</small></span></label>
-<label class="ch col"><input type="radio" name="layout" value="two"><span><i class="sheet w"><i></i><i></i></i><b data-en="2 pages per sheet">แผ่นละ 2 หน้า</b><small data-en="Sideways A4, saves paper">A4 แนวนอน ประหยัดกระดาษ</small></span></label>
-</div>
-<p class="lab" id="alignT" data-en="White margin around the page">ขอบขาวรอบหน้า</p>
-<div class="stack" role="radiogroup" aria-labelledby="alignT">
-<label class="ch" id="fitTile"><input type="radio" name="align" value="fit" checked><span><b data-en="Centred">อยู่กลางแผ่น</b><small data-en="The frame sits in the same place on every page">กรอบอยู่ตำแหน่งเดียวกันทุกหน้า</small></span></label>
-<label class="ch"><input type="radio" name="align" value="max"><span><b data-en="Trimmed">ตัดขอบขาว</b><small data-en="Letters come out slightly larger">ตัวอักษรใหญ่ขึ้นอีกเล็กน้อย</small></span></label>
-<label class="ch"><input type="radio" name="align" value="orig"><span><b data-en="Like the real mushaf">เหมือนมุศฮัฟเล่มจริง</b><small data-en="The frame shifts left and right as in the book">กรอบเยื้องซ้ายขวาตามเล่มจริง</small></span></label>
-</div>
-</div></details>
+<div class="stack" role="radiogroup" aria-label="วิธีพิมพ์" data-en-aria="Printing">
+<label class="ch"><input type="radio" name="layout" value="book" checked><span><b data-en="Both sides, like a mushaf">พิมพ์หน้า-หลัง เหมือนมุศฮัฟ</b><small data-en="Bound on the right, it opens to the same facing pages as the mushaf">เย็บด้านขวาแล้วเปิดได้หน้าคู่ตรงกับเล่มจริง</small></span></label>
+<label class="ch"><input type="radio" name="layout" value="one"><span><b data-en="One side only">พิมพ์หน้าเดียว</b><small data-en="Good for pens that show through">เหมาะกับปากกาที่หมึกซึม</small></span></label>
+<label class="ch"><input type="radio" name="layout" value="two"><span><b data-en="2 pages per sheet">แผ่นละ 2 หน้า</b><small data-en="Sideways A4, smaller letters">A4 แนวนอน ตัวเล็กลง ประหยัดกระดาษ</small></span></label>
+</div></div></details>
+<details name="opt" id="oSize"><summary><span class="ol" data-en="Size on the sheet">ขนาดบนแผ่น</span><span class="ov" id="vSize"></span></summary>
+<div class="od">
+<div class="stack" role="radiogroup" aria-label="ขนาดบนแผ่น" data-en-aria="Size on the sheet">
+<label class="ch"><input type="radio" name="align" value="full" checked><span><b data-en="Full sheet">เต็มแผ่น</b><small data-en="Largest letters, with room to bind">ตัวใหญ่สุด เผื่อที่เย็บเล่มไว้แล้ว</small></span></label>
+<label class="ch" id="fitTile"><input type="radio" name="align" value="fit"><span><b data-en="Centred">กรอบอยู่กลางแผ่น</b><small data-en="A little smaller, even margins">เล็กลงเล็กน้อย ขอบซ้ายขวาเท่ากัน</small></span></label>
+<label class="ch"><input type="radio" name="align" value="orig"><span><b data-en="Margins as in the book">ขอบเท่าเล่มจริง</b><small data-en="A little smaller, the original margins">เล็กลงเล็กน้อย เว้นขอบตามต้นฉบับ</small></span></label>
+</div></div></details>
 <details name="opt" id="oCopies"><summary><span class="ol" data-en="Repeat">ฝึกซ้ำ</span><span class="ov" id="vCopies"></span></summary>
 <div class="od">
-<p class="lab" data-en="Print each page how many times?">พิมพ์หน้าเดิมกี่แผ่น</p>
+<p class="lab" data-en="How many rounds?">อยากฝึกทั้งหมดกี่รอบ</p>
 <div class="cnt">
 <button type="button" class="sb" id="cMinus" aria-label="ลดจำนวน" data-en-aria="Fewer">−</button>
-<input id="cust" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="1" aria-label="จำนวนแผ่นของแต่ละหน้า 1 ถึง 500" data-en-aria="Copies of each page, 1 to 500">
+<input id="cust" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="1" aria-label="จำนวนรอบ 1 ถึง 500" data-en-aria="Rounds, 1 to 500">
 <button type="button" class="sb" id="cPlus" aria-label="เพิ่มจำนวน" data-en-aria="More">+</button>
 </div>
 <div class="quick" role="radiogroup" aria-label="เลือกจำนวนแบบเร็ว" data-en-aria="Quick choices">
@@ -320,32 +376,15 @@ input::placeholder{color:var(--ink2);opacity:.85}
 <label class="ch"><input type="radio" name="arr" value="cycle"><span><b data-en="Go through all pages, then start again">ฝึกครบทุกหน้า แล้ววนใหม่</b><small class="seq">1 2 3 · 1 2 3 · 1 2 3</small></span></label>
 </div></div>
 </div></details>
-<details name="opt" id="oCover"><summary><span class="ol" data-en="Cover">หน้าปก</span><span class="ov" id="vCover"></span></summary>
-<div class="od">
-<div class="two" role="radiogroup" aria-label="หน้าปก" data-en-aria="Cover">
-<label class="ch"><input type="radio" name="cover" value="on" checked><span><b data-en="With cover">ใส่ปก</b></span></label>
-<label class="ch"><input type="radio" name="cover" value="off"><span><b data-en="No cover">ไม่ใส่ปก</b></span></label>
-</div>
-<div id="covSet">
-<p class="note" data-en="The cover lists the surahs inside. The back has a memorisation tracker.">ปกหน้าบอกซูเราะฮ์ในเล่ม ปกหลังเป็นตารางติดตามการท่องจำ</p>
-<label class="lab" for="owner" data-en="Name on the cover">ชื่อเจ้าของสมุด</label>
-<input id="owner" type="text" maxlength="30" placeholder="พิมพ์ชื่อ หรือเว้นไว้เขียนเอง" data-en-ph="Type a name, or leave blank" autocomplete="off" spellcheck="false">
-<p class="lab" id="dsL" data-en="Design">ลายปก</p>
-<div class="dsg" id="dsGrid" role="radiogroup" aria-labelledby="dsL"></div>
-<p class="lab" id="thL" data-en="Colour">สีปก</p>
-<div class="swg" id="palGrid" role="radiogroup" aria-labelledby="thL"></div>
-<p class="lab" id="clL" data-en="Language on the cover">ภาษาบนปก</p>
-<div class="two" role="radiogroup" aria-labelledby="clL">
+<details name="opt" id="oLang"><summary><span class="ol" data-en="Language on the cover">ภาษาบนปก</span><span class="ov" id="vLang"></span></summary>
+<div class="od"><div class="two" role="radiogroup" aria-label="ภาษาบนปก" data-en-aria="Language on the cover">
 <label class="ch"><input type="radio" name="clang" value="th" checked><span><b>ไทย</b></span></label>
 <label class="ch"><input type="radio" name="clang" value="en"><span><b>English</b></span></label>
-</div>
-<input type="radio" name="aud" value="all" checked hidden>
-</div>
-</div></details>
+</div></div></details>
 <details name="opt" id="oName"><summary><span class="ol" data-en="File name">ชื่อไฟล์</span><span class="ov" id="vName"></span></summary>
 <div class="od"><input id="fname" type="text" spellcheck="false" aria-label="ชื่อไฟล์" data-en-aria="File name"></div></details>
 </div>
-</section>
+</details>
 </form>
 </main>
 
@@ -362,10 +401,9 @@ input::placeholder{color:var(--ink2);opacity:.85}
 </div>
 <div class="acts"><button type="button" class="zoomb" id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 8v5M8 10.5h5"/></svg><span data-en="Enlarge">ขยายดู</span></button><button type="button" class="cut" id="pCut"></button></div>
 </div>
-<div class="rail" id="rail" aria-label="ทุกหน้าที่จะอยู่ในไฟล์" data-en-aria="All pages in the file"></div>
+<div class="rw"><p class="rcap" id="rcap"></p><div class="rail" id="rail" aria-label="ทุกหน้าที่จะอยู่ในไฟล์" data-en-aria="All pages in the file"></div></div>
 </div>
 <div class="bar" id="bar">
-<div class="track" id="track" hidden><i id="prog"></i></div>
 <p class="msg" id="msg" role="status" aria-live="polite"></p>
 <div class="bar-in">
 <button type="button" class="bsum" id="bsum" aria-label="เลื่อนไปดูตัวอย่าง" data-en-aria="Scroll to the preview"><b id="bT"></b><span id="bN"></span></button>
@@ -374,6 +412,7 @@ input::placeholder{color:var(--ink2);opacity:.85}
 </div>
 </aside>
 <p class="foot" data-en="Made for learning, not for profit. The file is built on your own device.">จัดทำเพื่อการเรียนรู้ ไม่แสวงหากำไร ไฟล์ถูกสร้างบนเครื่องของคุณเอง</p>
+<p class="foot sh2"><button type="button" class="lk" id="copyLink"></button></p>
 </div>
 
 <dialog class="dlg picker" id="picker" aria-labelledby="pkT">
@@ -383,22 +422,27 @@ input::placeholder{color:var(--ink2);opacity:.85}
 </dialog>
 
 <dialog class="dlg done" id="done" aria-labelledby="dnT">
-<div class="dh1"><h2 id="dnT" data-en="Your file is ready">ไฟล์พร้อมแล้ว</h2><button type="button" class="x" data-close aria-label="ปิด" data-en-aria="Close">✕</button></div>
-<div class="dnb">
-<p class="dnf" id="dnF"></p>
+<div class="dh1"><h2 id="dnT"></h2><button type="button" class="x" id="dnX" aria-label="ปิด" data-en-aria="Close">✕</button></div>
+<div class="dnb" data-st="work" id="dnB">
+<div class="st-work"><div class="big" id="pct">0%</div><div class="track"><i id="prog"></i></div><p id="wk"></p><p class="dnf" data-en="Keep this page open until it finishes.">อย่าเพิ่งปิดหน้านี้จนกว่าจะเสร็จ</p><button type="button" class="alt" id="stop" data-en="Cancel">ยกเลิก</button></div>
+<div class="st-ready"><p class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5"/></svg><span><b id="dnF"></b><small id="dnS"></small></span></p>
+<p class="where" id="where"></p>
 <div class="dna">
-<a class="go" id="dnOpen" target="_blank" rel="noopener" data-en="Open to print">เปิดไฟล์เพื่อพิมพ์</a>
-<button type="button" class="alt" id="dnShare" hidden data-en="Send by LINE or other apps">ส่งทาง LINE หรือแอปอื่น</button>
-<a class="alt" id="dlink" data-en="Save again">บันทึกไฟล์อีกครั้ง</a>
+<button type="button" class="go" id="dnSave"></button>
+<button type="button" class="alt" id="dnShare" data-en="Send by LINE, or print">ส่งเข้า LINE หรือสั่งพิมพ์</button>
+<a class="alt" id="dnOpen" target="_blank" rel="noopener" data-en="Open the file to print">เปิดไฟล์เพื่อพิมพ์</a>
 </div>
-<h3 data-en="When printing">ตอนสั่งพิมพ์</h3>
-<ol>
-<li data-en="Choose A4 paper.">เลือกกระดาษ A4</li>
-<li data-en="Choose “Fit to page” so nothing is cut off.">เลือก “พอดีหน้ากระดาษ” (Fit) ขอบจะได้ไม่ขาด</li>
-<li data-en="Print single-sided so ink does not show through.">พิมพ์หน้าเดียว หมึกจะได้ไม่ซึมทะลุหลัง</li>
-</ol>
+<details class="howp"><summary data-en="How to print it">วิธีสั่งพิมพ์ให้ได้เหมือนมุศฮัฟ</summary><ol id="howL"></ol></details></div>
 </div>
 </dialog>
+
+<dialog class="dlg done" id="gate" aria-labelledby="gtT">
+<div class="dh1"><h2 id="gtT"></h2><button type="button" class="x" data-close aria-label="ปิด" data-en-aria="Close">✕</button></div>
+<div class="dnb"><p id="gtP"></p>
+<div class="dna"><a class="go" id="gtGo" autofocus></a><button type="button" class="alt" id="gtCopy"></button></div>
+<p class="dnf" id="gtH"></p></div>
+</dialog>
+<a id="dlink" hidden></a>
 
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="ดูตัวอย่างเต็มจอ" data-en-aria="Full-screen preview" hidden>
 <div class="vbar">
@@ -436,52 +480,71 @@ function unitsFor(p,q,layout){
   else for(let pg=p;pg<=q;pg++) u.push({k:sheetOfPage(pg),side:pg%2===1?'R':'L',p:pg});
   return u;
 }
-/* One geometry for both the preview and the PDF: every sheet is true A4, in points, origin at the top left. */
+/* One geometry for both the preview and the PDF. Every sheet is true A4, in points, origin at the top left.
+   "full" is the default: the frame fills the sheet and sits nearer the spine, as in the mushaf. Even pages are the front of a leaf (spine on the right),
+   odd pages its back (spine on the left), so the two frames lie on top of each other when the leaf is printed on both sides. */
 const A4S=595.276,A4L=841.89;
-function sheetGeom(u){
-  const two=u.side==="both",AW=two?A4L:A4S,AH=two?A4S:A4L,max=cropMode()==="max",pw=two?2*PW0:PW0;
-  let X0=0,X1=pw,Y0=0,Y1=PH0,m=0,dx=0;
-  if(max){
-    m=9;X0=Y0=1e9;X1=Y1=-1e9;
-    for(const p of (two?[2*u.k-2,2*u.k-3]:[u.p])){
-      if(p<1||p>604)continue;
-      const r=pageWin(p,two),o=two&&p%2?PW0:0;
-      X0=Math.min(X0,o+r[0]/100*PW0);X1=Math.max(X1,o+r[1]/100*PW0);Y0=Math.min(Y0,r[2]/100*PH0);Y1=Math.max(Y1,r[3]/100*PH0);
-    }
-  }else if(!two&&cropMode()==="fit")dx=alignDx(u.p)/100*PW0;
-  const s=Math.min((AW-2*m)/(X1-X0),(AH-2*m)/(Y1-Y0)),ox=(AW-(X1-X0)*s)/2-X0*s,oy=(AH-(Y1-Y0)*s)/2-Y0*s;
-  const c0=Math.max(X0,dx),c1=Math.min(X1,dx+pw);
-  return {AW,AH,s,ox:ox+dx*s,oy,clip:{x:ox+c0*s,y:oy+Y0*s,w:(c1-c0)*s,h:(Y1-Y0)*s}};
+const FULL={s:1.62,inner:38,y0:5,y1:94.7};
+function pageGeom(p,BW,BH){
+  const u=BH/A4L,odd=p%2===1,l=LAY[p],m=cropMode();
+  let s,ox,oy;
+  if(m==="full"){
+    let w,fx;
+    if(p<=2){s=(BH-20*u)/PH0;w=l[2]/100*PW0*s;fx=l[0];oy=10*u;}
+    else{s=FULL.s*u;w=.767*PW0*s;fx=frameBox(p)[0];oy=(BH-(FULL.y1-FULL.y0)/100*PH0*s)/2-FULL.y0/100*PH0*s;}
+    ox=(odd?FULL.inner*u:BW-FULL.inner*u-w)-fx/100*PW0*s;
+  }else{
+    s=BH/PH0;oy=0;
+    ox=isTwo()?(odd?0:BW-PW0*s):(BW-PW0*s)/2+(m==="fit"?alignDx(p)/100*PW0*s:0);
+  }
+  const x0=Math.max(0,ox),x1=Math.min(BW,ox+PW0*s),y0=Math.max(0,oy),y1=Math.min(BH,oy+PH0*s);
+  return {s,ox,oy,clip:{x:x0,y:y0,w:x1-x0,h:y1-y0}};
 }
-async function buildPdf(PDFLib,getBuf,PARTS,units,copies,arrange,progress,makeCover){
+const pageBox=()=>isTwo()?[A4L/2,A4S]:[A4S,A4L];
+
+/* The real order of the printed sides. Printing on both sides like a mushaf needs even pages on the front and odd pages on the back, so a side is left empty where the parity asks for it.
+   The covers are leaves of their own: nothing is written on the back of their ink, and they can be printed on card. */
+function plan(units,c,arr){
+  const out=[],cv=coverOn(),B=()=>out.push({blank:true,k:"X"+out.length,side:"X"});
+  const seq=[];
+  if(arr==="cycle"||isBook())for(let i=0;i<c;i++)seq.push(...units);else for(const u of units)for(let i=0;i<c;i++)seq.push(u);
+  if(cv)out.push(COVERU);
+  if(!isBook()){out.push(...seq);if(cv&&coverPair())out.push(COVERB);return out;}
+  if(cv)B();
+  const leaf=units.length>1;
+  for(const u of seq){if(leaf&&(out.length%2===0)!==(u.p%2===0))B();out.push(u);}
+  if(cv){if(out.length%2)B();B();out.push(COVERB);}
+  return out;
+}
+const sheetsOf=pl=>isBook()?Math.ceil(pl.length/2):pl.length;
+
+const STOP=new Error("stop");
+async function buildPdf(PDFLib,getBuf,PARTS,items,progress,makeCover){
   const {pushGraphicsState,popGraphicsState,rectangle,clip,endPath}=PDFLib;
   const out=await PDFLib.PDFDocument.create();
-  const embs=new Map(),ks=[...new Set(units.map(u=>u.k))];
+  const embs=new Map(),ks=[...new Set(items.filter(u=>!u.cover&&!u.blank).map(u=>u.k))];
   let curUrl=null,src=null;
   for(let i=0;i<ks.length;i++){
     const [url,idx]=locate(ks[i],PARTS);
     if(url!==curUrl){src=null;src=await PDFLib.PDFDocument.load(await getBuf(url),{updateMetadata:false});curUrl=url;}
     const [emb]=await out.embedPages([src.getPage(idx)]);
-    embs.set(ks[i],emb);progress&&progress("load",i+1,ks.length);
+    embs.set(ks[i],emb);progress("load",i+1,ks.length);
   }
-  if(makeCover){
-    const [w,h]=coverSize();
-    for(const back of (coverPair()?[false,true]:[false])){
-      const jpg=await out.embedJpg(await makeCover(w,h,back));
-      out.addPage([w,h]).drawImage(jpg,{x:0,y:0,width:w,height:h});
+  const [BW,BH]=pageBox(),AW=isTwo()?BW*2:BW;
+  for(let i=0;i<items.length;i++){
+    const u=items[i],pg=out.addPage([AW,BH]);
+    if(u.cover)pg.drawImage(await out.embedJpg(await makeCover(AW,BH,!!u.back)),{x:0,y:0,width:AW,height:BH});
+    else if(!u.blank)for(const p of thumbsOf(u)){
+      const g=pageGeom(p,BW,BH),bx=isTwo()&&p%2?BW:0,h=PH0*g.s;
+      pg.pushOperators(pushGraphicsState(),rectangle(bx+g.clip.x,BH-g.clip.y-g.clip.h,g.clip.w,g.clip.h),clip(),endPath());
+      pg.drawPage(embs.get(u.k),{x:bx+g.ox-(p%2?PW0*g.s:0),y:BH-g.oy-h,width:2*PW0*g.s,height:h});
+      pg.pushOperators(popGraphicsState());
     }
-  }
-  let seq=[];
-  if(arrange==="cycle"){for(let c=0;c<copies;c++)seq.push(...units);}
-  else{for(const u of units)for(let c=0;c<copies;c++)seq.push(u);}
-  for(let i=0;i<seq.length;i++){
-    const u=seq[i],g=sheetGeom(u),w=2*PW0*g.s,h=PH0*g.s,pg=out.addPage([g.AW,g.AH]);
-    pg.pushOperators(pushGraphicsState(),rectangle(g.clip.x,g.AH-g.clip.y-g.clip.h,g.clip.w,g.clip.h),clip(),endPath());
-    pg.drawPage(embs.get(u.k),{x:g.ox-(u.side==="R"?PW0*g.s:0),y:g.AH-g.oy-h,width:w,height:h});
-    pg.pushOperators(popGraphicsState());
-    if(i%25===0){progress&&progress("pages",i+1,seq.length);await new Promise(r=>setTimeout(r,0));}
+    if(i%25===0){progress("pages",i+1,items.length);await new Promise(r=>setTimeout(r,0));}
   }
   out.setTitle(cleanName($("fname").value).replace(/\.pdf$/,""));
+  /* tell the print window what to do, where the program listens: actual size, both sides, turned on the long edge, right to left */
+  try{const v=out.catalog.getOrCreateViewerPreferences();v.setPrintScaling(PDFLib.PrintScaling.None);v.setReadingDirection(PDFLib.ReadingDirection.R2L);v.setDuplex(isBook()?PDFLib.Duplex.DuplexFlipLongEdge:PDFLib.Duplex.Simplex);}catch(_){}
   return await out.save({useObjectStreams:true});
 }
 /* size of each source file in MB, so the page can say how much data a download needs */
@@ -506,7 +569,7 @@ const say=(t,c)=>{const m=$("msg");m.textContent=t||"";m.className="msg"+(c?" "+
 let nameTouched=false,lastScope="surah",sig="",curUnits=[],cur=0,lastRange=[1,2],busy=false;
 const off=new Set();
 const ukey=u=>u.k+u.side;
-const isTwo=()=>val("layout")==="two";
+const isTwo=()=>val("layout")==="two",isBook=()=>val("layout")==="book";
 
 /* ---------- what was chosen ---------- */
 function fillSelects(){
@@ -553,38 +616,31 @@ function frameBox(p){
   return p%2?[l[0],76.7]:[l[0]+l[2]-76.7,76.7];
 }
 function alignDx(p){const f=frameBox(p);return (100-f[1])/2-f[0];}
-/* trimmed: the frame, the running head above it and the page number below it. Percent of one page. In a spread the gutter side keeps a little more room */
-const CR={padX:.7,padY:.5,inner:3.5,y0:4.6,y1:95.1};
-function pageWin(p,two){
-  const l=LAY[p],f=frameBox(p),odd=p%2===1,padL=two&&odd?CR.inner:CR.padX,padR=two&&!odd?CR.inner:CR.padX;
-  const y0=p<=2?Math.max(0,l[1]-CR.padY):CR.y0,y1=p<=2?Math.min(100,l[1]+l[3]+CR.padY):CR.y1;
-  return [clamp(f[0]-padL,0,100),clamp(f[0]+f[1]+padR,0,100),y0,y1];
-}
-const unitOf=p=>isTwo()?{k:sheetOfPage(p),side:"both"}:{k:sheetOfPage(p),side:p%2?"R":"L",p};
 function pgBox(p){
-  const two=isTwo(),g=sheetGeom(unitOf(p)),right=two&&p%2===1,bw=two?g.AW/2:g.AW,bx=right?bw:0,l=LAY[p],P=(v,t)=>(v/t*100).toFixed(3)+"%";
-  const c0=Math.max(g.clip.x,bx),c1=Math.min(g.clip.x+g.clip.w,bx+bw),cw=c1-c0,ch=g.clip.h,px=g.ox+(right?PW0*g.s:0);
-  return {ar:+(bw/g.AH).toFixed(5),
-    win:"left:"+P(c0-bx,bw)+";top:"+P(g.clip.y,g.AH)+";width:"+P(cw,bw)+";height:"+P(ch,g.AH),
-    img:"left:"+P(px+l[0]/100*PW0*g.s-c0,cw)+";top:"+P(g.oy+l[1]/100*PH0*g.s-g.clip.y,ch)+";width:"+P(l[2]/100*PW0*g.s,cw)+";height:"+P(l[3]/100*PH0*g.s,ch)};
+  const [BW,BH]=pageBox(),{s,ox,oy,clip:c}=pageGeom(p,BW,BH),l=LAY[p],P=(v,t)=>(v/t*100).toFixed(3)+"%";
+  return {ar:+(BW/BH).toFixed(5),
+    win:"left:"+P(c.x,BW)+";top:"+P(c.y,BH)+";width:"+P(c.w,BW)+";height:"+P(c.h,BH),
+    img:"left:"+P(ox+l[0]/100*PW0*s-c.x,c.w)+";top:"+P(oy+l[1]/100*PH0*s-c.y,c.h)+";width:"+P(l[2]/100*PW0*s,c.w)+";height:"+P(l[3]/100*PH0*s,c.h)};
 }
 const TRANSP="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const thumbSrc=p=>"data:image/jpeg;base64,"+THUMB[p];
 const COVERU={cover:true,k:"C",side:"C"},COVERB={cover:true,back:true,k:"B",side:"C"};
 const coverPair=()=>!isTwo(),coverN=()=>coverOn()?(coverPair()?2:1):0;
-const isCv=p=>p==="C"||p==="CB";
+const isCv=p=>p==="C"||p==="CB",isPg=p=>typeof p==="number";
 function pgHTML(p){
   if(isCv(p)){const ar=coverAR(),bk=p==="CB";return '<div class="pg cv" data-ar="'+ar+'"'+(bk?' data-back="1"':'')+' style="aspect-ratio:'+ar+'"><img alt="'+(bk?TR("ปกหลัง","Back cover"):TR("ปกหน้า","Front cover"))+'" src="'+TRANSP+'"></div>';}
+  if(p==="X")return '<div class="pg" data-ar="'+(A4S/A4L).toFixed(5)+'" style="aspect-ratio:'+A4S+"/"+A4L+'"><span class="blank">'+TR("หน้าว่าง","Empty side")+"</span></div>";
   const g=pgBox(p);
   return '<div class="pg" data-ar="'+g.ar+'" style="aspect-ratio:'+g.ar+'"><div class="win" style="'+g.win+'"><img alt="'+pgs(p,p)+'" style="'+g.img+'" src="'+thumbSrc(p)+'"></div></div>';
 }
 function thumbsOf(u){
   if(u.cover)return [u.back?"CB":"C"];
+  if(u.blank)return ["X"];
   if(u.side==="both")return [2*u.k-2,2*u.k-3].filter(p=>p>=1&&p<=604);
   return [u.side==="R"?2*u.k-3:2*u.k-2];
 }
-function labOf(u){if(u.cover)return u.back?TR("ปกหลัง","Back"):coverPair()?TR("ปกหน้า","Front"):TR("ปก","Cover");const t=thumbsOf(u).slice().sort((a,b)=>a-b);return t.length>1?t[0]+"–"+t[1]:""+t[0];}
-const unitTitle=u=>u.cover?labOf(u):TR("หน้า ","Page ")+labOf(u);
+function labOf(u){if(u.blank)return TR("ว่าง","Empty");if(u.cover)return u.back?TR("ปกหลัง","Back"):coverPair()?TR("ปกหน้า","Front"):TR("ปก","Cover");const t=thumbsOf(u).slice().sort((a,b)=>a-b);return t.length>1?t[0]+"–"+t[1]:""+t[0];}
+const unitTitle=u=>u.blank?TR("หน้าว่าง","Empty side"):u.cover?labOf(u):TR("หน้า ","Page ")+labOf(u);
 
 /* ---------- fast preview from packs, hi-res from real PDFs ---------- */
 const packBlob=new Map(),pageUrl=new Map();
@@ -661,12 +717,21 @@ function fitProof(){
 }
 
 /* ---------- preview ---------- */
+const realUnits=()=>curUnits.filter(u=>!u.cover&&!u.blank);
+/* where this side lands in the printed stack */
+function placeOf(u,o){
+  if(o)return TR("จะไม่อยู่ในไฟล์","Not in the file");
+  if(u.blank)return TR("เว้นไว้ให้หน้าคู่ตรงกับมุศฮัฟ","Left empty so facing pages match the mushaf");
+  const pl=plan(realUnits().filter(x=>!off.has(ukey(x))),1,"cycle"),i=pl.findIndex(x=>ukey(x)===ukey(u)),n=sheetsOf(pl);
+  return isBook()?TR("แผ่นที่ "+(Math.floor(i/2)+1)+" จาก "+n+" · "+(i%2?"ด้านหลัง":"ด้านหน้า"),"Sheet "+(Math.floor(i/2)+1)+" of "+n+" · "+(i%2?"back":"front")):TR("แผ่นที่ ","Sheet ")+(i+1)+TR(" จาก "," of ")+n;
+}
 function markState(){
   const u=curUnits[cur];if(!u)return;
   const o=off.has(ukey(u)),b=$("pCut");
   $("ppages").classList.toggle("off",o);$("cutlab").hidden=!o;$("vPages").classList.toggle("off",o);
   b.textContent=u.cover?TR("ไม่ใส่ปก","Leave out the cover"):o?TR("พิมพ์หน้านี้ตามเดิม","Print this page after all"):TR("ไม่พิมพ์หน้านี้","Skip this page");
-  b.hidden=!u.cover&&!o&&curUnits.filter(x=>!x.cover&&!off.has(ukey(x))).length<2;
+  b.hidden=!!u.blank||!u.cover&&!o&&realUnits().filter(x=>!off.has(ukey(x))).length<2;
+  $("pcnt").textContent=placeOf(u,o);
   document.querySelectorAll("#rail .rt").forEach(b=>{const i=+b.dataset.i;b.classList.toggle("off",off.has(ukey(curUnits[i])));b.classList.toggle("cur",i===cur);if(i===cur)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});
 }
 function showProof(){
@@ -676,11 +741,10 @@ function showProof(){
   box.innerHTML=ps.map(pgHTML).join("");
   fitProof();
   $("pcap").textContent=unitTitle(u);
-  $("pcnt").textContent=TR("แผ่นที่ ","Sheet ")+(cur+1)+TR(" จาก "," of ")+curUnits.length;
   $("pPrev").disabled=cur<=0;$("pNext").disabled=cur>=curUnits.length-1;
   const tok=showProof.t=(showProof.t||0)+1;
-  ps.forEach((p,i)=>isCv(p)?0:pageImgUrl(p).then(url=>{if(tok===showProof.t&&box.children[i])box.children[i].querySelector("img").src=url;}).catch(()=>{}));
-  const nx=curUnits[cur+1];if(nx)setTimeout(()=>thumbsOf(nx).filter(p=>!isCv(p)).forEach(p=>pageImgUrl(p).catch(()=>{})),400);
+  ps.forEach((p,i)=>!isPg(p)?0:pageImgUrl(p).then(url=>{if(tok===showProof.t&&box.children[i])box.children[i].querySelector("img").src=url;}).catch(()=>{}));
+  const nx=curUnits[cur+1];if(nx)setTimeout(()=>thumbsOf(nx).filter(isPg).forEach(p=>pageImgUrl(p).catch(()=>{})),400);
   ensureRail(cur);markState();scrollRail();paintCovers();
 }
 const RAILN=50;let railN=0;
@@ -691,7 +755,7 @@ function railBtn(i){
 function buildRail(){
   const r=$("rail");railN=0;r.innerHTML="";
   r.hidden=curUnits.length<=1;
-  $("pbody").classList.toggle("norail",curUnits.length<=1);
+  $("pbody").classList.toggle("norail",curUnits.length<=1);r.parentNode.hidden=curUnits.length<=1;r.classList.toggle("book",isBook());
   extendRail(RAILN);
 }
 function extendRail(upto){
@@ -724,38 +788,45 @@ $("pCut").addEventListener("click",()=>{
 
 /* ---------- render (cheap: the preview is rebuilt only when pages change) ---------- */
 const netMB=ks=>[...new Set(ks.map(k=>locate(k,PARTS)[0]))].reduce((a,u)=>a+(PSZ[u.slice(4,12)]||0),0);
-const overMax=()=>TR("ไฟล์หนึ่งมีได้ไม่เกิน "+fmt(MAXPAGES)+" แผ่น ลองลดจำนวนที่ฝึกซ้ำ หรือเลือกช่วงให้สั้นลง","A file can hold at most "+fmt(MAXPAGES)+" sheets. Repeat fewer times or choose a shorter range.");
+const overMax=()=>TR("ไฟล์หนึ่งมีได้ไม่เกิน "+fmt(MAXPAGES)+" หน้า ลองลดจำนวนที่ฝึกซ้ำ หรือเลือกช่วงให้สั้นลง","A file can hold at most "+fmt(MAXPAGES)+" pages. Repeat fewer times or choose a shorter range.");
 function render(){
   const [p,q]=range(),layout=val("layout"),c=copies(),cv=coverN();
   lastRange=[p,q];
-  const nsig=[p,q,layout,cv,cropMode()].join();
+  const nsig=[p,q,layout==="two"?2:1,layout,cv,cropMode()].join();
   if(nsig!==sig){
-    const same=sig.split(",").slice(0,3).join()===[p,q,layout].join();
+    const same=sig.split(",").slice(0,3).join()===nsig.split(",").slice(0,3).join();
     if(!same)off.clear();
-    const was=same&&curUnits[cur]&&!curUnits[cur].cover?ukey(curUnits[cur]):null;
-    sig=nsig;curUnits=(cv===2?[COVERU,COVERB]:cv?[COVERU]:[]).concat(unitsFor(p,q,layout));
-    cur=was?Math.max(0,curUnits.findIndex(u=>ukey(u)===was)):cv; /* open on the first writing page, not on the cover */
+    const was=same&&curUnits[cur]&&!curUnits[cur].cover&&!curUnits[cur].blank?ukey(curUnits[cur]):null;
+    sig=nsig;curUnits=plan(unitsFor(p,q,layout),1,"cycle");
+    cur=curUnits.findIndex(u=>was?ukey(u)===was:!u.cover&&!u.blank); /* open on the first writing page, not on the cover */
     buildRail();showProof();
   }
-  const real=curUnits.filter(u=>!u.cover),on=real.filter(u=>!off.has(ukey(u))),n=on.length*c,total=n+cv;
-  $("arrange").hidden=!(on.length>1&&c>1);
+  const on=realUnits().filter(u=>!off.has(ukey(u))),pl=plan(on,c,"cycle"),n=sheetsOf(pl);
+  $("arrange").hidden=!(on.length>1&&c>1&&!isBook());
   /* desk and bar */
   const sc=val("scope"),[lo,hi]=sc==="surah"||sc==="juz"?lohi():[0,0],mb=Math.round(netMB(on.map(u=>u.k)));
   $("dTitle").textContent=title();
   $("dAr").textContent=sc==="surah"?(lo===hi?SURAHS[lo-1][1]:""):"";
-  const cnt=TR("หน้าฝึก "+fmt(n)+" แผ่น"+(cv?" + ปก "+cv+" แผ่น":""),fmt(n)+" writing "+(n===1?"sheet":"sheets")+(cv?" + "+cv+" cover":""));
-  $("sumTxt").innerHTML=(isTwo()||sc==="surah"||sc==="juz"?pgs(...printedRange())+" · ":"")+cnt+"<br>"+TR("กระดาษ A4 · ใช้เน็ตประมาณ "+mb+" MB","A4 paper · about "+mb+" MB of data");
-  $("bT").textContent=sc==="surah"?sn(lo)+(lo===hi?"":TR(" ถึง "," to ")+sn(hi)):title();$("bN").textContent=TR("รวม "+fmt(total)+" แผ่น",fmt(total)+(total===1?" sheet":" sheets"));
+  const both=isBook()?TR(" พิมพ์หน้า-หลัง",", both sides"):"",skip=realUnits().length-on.length;
+  const inside=(sc==="page"&&!isTwo()?pgs(p,q):pgs(...printedRange()))+(c>1?" × "+c:"")+(skip?TR(" (ข้าม "+skip+")"," (skipping "+skip+")"):"");
+  $("sumTxt").innerHTML='<span class="comp">'+(cv===2?[TR("ปกหน้า","Front cover"),inside,TR("ปกหลัง","Back cover")]:cv?[TR("ปก","Cover"),inside]:[inside]).map(x=>"<b>"+x+"</b>").join(" + ")+"</span>"+TR("ใช้กระดาษ A4 "+fmt(n)+" แผ่น"+both,fmt(n)+" A4 "+(n===1?"sheet":"sheets")+both)+'<br><small>'+TR("ใช้เน็ตราว "+mb+" MB","About "+mb+" MB of data")+"</small>";
+  $("rcap").textContent=isBook()?TR("เย็บเล่มแล้วเปิดได้คู่แบบนี้","Bound, it opens in these pairs"):TR("ทุกแผ่นในไฟล์","Every sheet in the file");
+  $("bT").textContent=sc==="surah"?sn(lo)+(lo===hi?"":TR(" ถึง "," to ")+sn(hi)):title();
+  $("bN").textContent=TR("A4 "+fmt(n)+" แผ่น"+(isBook()?" หน้า-หลัง":""),fmt(n)+" A4"+(isBook()?", both sides":""));
   /* what each optional setting is now */
-  $("vPaper").textContent=(isTwo()?TR("แผ่นละ 2 หน้า","2 pages per sheet"):TR("แผ่นละ 1 หน้า","1 page per sheet"))+({max:TR(" · ตัดขอบขาว"," · trimmed"),orig:TR(" · เหมือนเล่มจริง"," · like the book"),fit:""})[cropMode()];
-  $("vCopies").textContent=c===1?TR("ไม่ซ้ำ","Once"):TR("หน้าละ "+c+" แผ่น",c+" of each page");
+  const LN={book:TR("หน้า-หลัง เหมือนมุศฮัฟ","Both sides, like a mushaf"),one:TR("หน้าเดียว","One side"),two:TR("แผ่นละ 2 หน้า","2 pages per sheet")}[layout];
+  $("vPaper").textContent=LN;
+  $("vSize").textContent={full:TR("เต็มแผ่น","Full sheet"),orig:TR("ขอบเท่าเล่มจริง","Margins as in the book"),fit:TR("กรอบอยู่กลาง","Centred")}[cropMode()];
+  $("vCopies").textContent=c===1?TR("ไม่ซ้ำ","Once"):TR(c+" รอบ",c+" times");
   const dk=radioVal("design"),pk=radioVal("pal");
-  $("vCover").textContent=cv?(DESIGNS[dk]?TR(DESIGNS[dk].th,DESIGNS[dk].en)+" · "+TR(PAL[pk].th,PAL[pk].en):""):TR("ไม่ใส่","None");
+  if(DESIGNS[dk]){$("dsNow").textContent=TR(DESIGNS[dk].th,DESIGNS[dk].en);$("palNow").textContent=TR(PAL[pk].th,PAL[pk].en);}
+  $("vLang").textContent=val("clang")==="en"?"English":"ไทย";$("oLang").hidden=!cv;
+  const cb=$("covBig"),ck=cv+LANG;if(cb.dataset.k!==ck){cb.dataset.k=ck;cb.innerHTML=cv?(cv===2?["C","CB"]:["C"]).map(x=>"<span>"+pgHTML(x)+"<em>"+(x==="CB"?TR("ปกหลัง","Back"):cv===2?TR("ปกหน้า","Front"):TR("ปก","Cover"))+"</em></span>").join(""):"";lastCovSig="";}
+  $("vAll").textContent=LN+(c>1?" · "+$("vCopies").textContent:"");
   if(!nameTouched)$("fname").value=suggest();
   $("vName").textContent=nameTouched?$("fname").value:TR("ตั้งให้อัตโนมัติ","Automatic");
-  coverRefresh();
-  if(total>MAXPAGES)say(overMax(),"err");
-  else if(!busy)say("");
+  coverRefresh();goLabel();
+  if(pl.length>MAXPAGES)say(overMax(),"err");else say("");
 }
 
 /* ---------- full-screen viewer ---------- */
@@ -766,7 +837,7 @@ function layoutViewer(){
   document.querySelectorAll("#zoom button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.z===vwZoom)));
 }
 async function hires(tok){
-  const u=curUnits[cur];if(!u||u.cover)return;
+  const u=curUnits[cur];if(!u||u.cover||u.blank)return;
   $("vStat").textContent=TR("กำลังโหลดภาพชัด…","Loading a sharper image…");
   try{
     const cv=await sheetCanvases(u.k);if(tok!==vwTok)return;
@@ -785,7 +856,7 @@ function showViewer(){
   box.innerHTML=ps.map(pgHTML).join("");layoutViewer();
   $("vStat").textContent=(cur+1)+TR(" จาก "," of ")+curUnits.length;
   markState();
-  if(u.cover){paintCovers();return;}
+  if(u.cover||u.blank){paintCovers();return;}
   Promise.all(ps.map(pageImgUrl)).then(urls=>{
     if(tok!==vwTok)return;
     box.querySelectorAll("img").forEach((im,i)=>{im.src=urls[i];});
@@ -1548,6 +1619,7 @@ function drawCover(c,W,H,P,key,D,kid,which){
     c.save();c.fillStyle="rgba(0,0,0,.12)";c.fillRect(hw-1,0,2,H);c.restore();}
   else drawPanel(c,0,0,W,H,P,key,D,which==="back"?"track":"full",kid);
 }
+/* covers are drawn at 300 dots per inch so small print stays sharp */
 const coverSize=()=>isTwo()?[A4L,A4S]:[A4S,A4L];
 function coverAR(){const z=coverSize();return +(z[0]/z[1]).toFixed(5);}
 
@@ -1599,7 +1671,7 @@ function coverCanvas(wpx,ar,back){
 }
 async function coverJpeg(Wpt,Hpt,back){
   await fontsReady();
-  const cv=coverCanvas(Wpt/Hpt>1.15?2600:1650,Wpt/Hpt,back);
+  const cv=coverCanvas(Wpt/Hpt>1.15?3508:2480,Wpt/Hpt,back);
   const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.93));
   return new Uint8Array(await blob.arrayBuffer());
 }
@@ -1738,7 +1810,7 @@ function updateScopeUI(){
     $("fav").innerHTML=m?"":FAV[sc].filter(i=>i!==+$("from").value).map(i=>'<button type="button" data-v="'+i+'">'+(su?sn(i):TR("ญุซ ","Juz ")+i)+'</button>').join("");
   }
   $("fitTile").hidden=isTwo();
-  if(isTwo()&&val("align")==="fit")document.querySelector('input[name="align"][value="orig"]').checked=true;
+  if(isTwo()&&val("align")==="fit")document.querySelector('input[name="align"][value="full"]').checked=true;
   $("covSet").hidden=!coverOn();
 }
 function setCopies(v){
@@ -1764,7 +1836,7 @@ $("fname").addEventListener("blur",()=>{if(!$("fname").value.trim()){nameTouched
 $("owner").addEventListener("input",()=>render());
 $("bsum").addEventListener("click",()=>$("proof").scrollIntoView({behavior:"smooth",block:"start"}));
 $("order").addEventListener("submit",e=>e.preventDefault());
-$("oCover").addEventListener("toggle",()=>{if($("oCover").open)drawThumbs();});
+$("covBig").addEventListener("click",()=>{setCur(0);openViewer();});
 $("order").addEventListener("change",ev=>{
   const t=ev.target;
   if(["pFrom","pTo","cust","fname","owner"].includes(t.id))return;
@@ -1776,6 +1848,7 @@ $("order").addEventListener("change",ev=>{
   if(t.name==="copies"){setCopies(+t.value);return;}
   if(t.name==="pal"||t.name==="clang")drawThumbs();
   updateScopeUI();render();
+  if(MQ.matches&&["pal","design","clang"].includes(t.name)||MQ.matches&&t.name==="cover"&&coverOn())setCur(0); /* on wide screens the desk shows the cover being chosen */
 });
 
 /* ---------- download ---------- */
@@ -1788,37 +1861,93 @@ const loadLib=async()=>{
   });
 };
 const getBuf=async u=>{const r=await fetch(u).catch(()=>null);if(!r||!r.ok)throw new Error(TR("โหลดหน้าอัลกุรอานไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง","The pages did not load. Check your connection and press again."));return r.arrayBuffer();};
-function setBusy(b){busy=b;const g=$("go");g.setAttribute("aria-busy",String(b));g.textContent=b?TR("กำลังทำไฟล์…","Working…"):TR("ดาวน์โหลด PDF","Download PDF");$("track").hidden=!b;}
-let blobUrl=null,doneFile=null;
-function finish(name,data){
+/* where am I: an app's own browser (LINE, Facebook ...) cannot save files, so people are sent to Chrome or Safari */
+const UA=navigator.userAgent,IOS=/iPad|iPhone|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/i.test(UA);
+const APP=/\bLine\//i.test(UA)?"LINE":/Messenger|MESSENGER|Orca-Android/.test(UA)?"Messenger":/FBAN|FBAV|FB_IAB|FB4A/.test(UA)?"Facebook":/Instagram/.test(UA)?"Instagram":/TikTok|musical_ly|Bytedance/i.test(UA)?"TikTok":/Twitter/.test(UA)?"X":/; wv\)/.test(UA)||(IOS&&!/Safari\//.test(UA)&&!/Macintosh/.test(UA))?TR("แอปนี้","This app"):"";
+const PAGE=location.origin+location.pathname,OUT=PAGE+"?openExternalBrowser=1",BR=IOS?"Safari":AND?"Chrome":TR("เบราว์เซอร์","your browser");
+if(!APP&&/openExternalBrowser/.test(location.search))try{history.replaceState(null,"",PAGE+location.hash);}catch(_){}
+async function copyText(t,b,done){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true;}catch(_){const i=document.createElement("textarea");i.value=t;i.style.cssText="position:fixed;opacity:0";(b.closest("dialog")||document.body).appendChild(i);i.select();try{ok=document.execCommand("copy");}catch(_){}i.remove();}
+  if(!ok){prompt(TR("คัดลอกลิงก์นี้","Copy this link"),t);return;}
+  const was=b.textContent;b.textContent=done;setTimeout(()=>{b.textContent=was;},2500);
+}
+$("copyLink").addEventListener("click",e=>copyText(OUT,e.currentTarget,TR("คัดลอกแล้ว ส่งต่อได้เลย","Copied, ready to send")));
+$("gtCopy").addEventListener("click",e=>copyText(PAGE,e.currentTarget,TR("คัดลอกแล้ว ไปวางใน "+BR,"Copied. Paste it in "+BR)));
+function fillGate(){
+  $("gtT").textContent=TR("เปิดใน "+BR+" ก่อน","Open this in "+BR+" first");
+  $("gtP").textContent=TR((/^[A-Z]/.test(APP)?APP+" ":APP)+"บันทึกไฟล์ลงเครื่องไม่ได้ เปิดหน้านี้ใน "+BR+" แล้วจะดาวน์โหลดได้ตามปกติ",APP+" cannot save files to your device. Open this page in "+BR+" and the download will work.");
+  $("gtGo").textContent=TR("เปิดใน "+BR,"Open in "+BR);
+  $("gtGo").href=APP==="LINE"?OUT+"&t="+Date.now():AND?"intent://"+PAGE.replace(/^https?:\/\//,"")+"#Intent;scheme=https;end":IOS?"x-safari-"+PAGE:PAGE;
+  $("gtCopy").textContent=TR("คัดลอกลิงก์","Copy the link");
+  $("gtH").textContent=TR("ถ้ากดแล้วไม่ไป ให้แตะปุ่มเมนู ⋯ ⋮ หรือปุ่มแชร์ที่มุมจอ แล้วเลือก “เปิดในเบราว์เซอร์” หรือ “เปิดใน "+BR+"”","If nothing happens, tap the menu ⋯ ⋮ or the share button at the edge of the screen and choose “Open in browser” or “Open in "+BR+"”.");
+}
+
+/* ---------- making the file: one window from start to finish ---------- */
+let blobUrl=null,ready=null,stopped=false;
+const jobKey=()=>JSON.stringify([covSig(),sig,[...off],copies(),$("arrange").hidden?"":val("arr"),$("fname").value]);
+function goLabel(){$("go").textContent=APP?TR("เปิดใน "+BR+" เพื่อโหลด","Open in "+BR):ready&&ready.key===jobKey()?TR("ดูไฟล์ที่ทำแล้ว","See your file"):TR("ดาวน์โหลด PDF","Download PDF");}
+function setWork(f,t){$("prog").style.width=f+"%";$("pct").textContent=Math.round(f)+"%";if(t)$("wk").textContent=t;}
+function stage(st){
+  $("dnB").dataset.st=st;
+  $("dnT").textContent=st==="work"?TR("กำลังทำไฟล์","Making your file"):ready.saved?TR("บันทึกลงเครื่องแล้ว","Saved to your device"):TR("ไฟล์พร้อมแล้ว","Your file is ready");
+  $("dnX").hidden=st==="work";
+  if(st==="work")return;
+  $("dnF").textContent=ready.name;$("dnS").textContent="PDF · "+(ready.data.size/1e6).toFixed(ready.data.size<1e7?1:0)+" MB";
+  $("dnSave").textContent=ready.saved?TR("บันทึกอีกครั้ง","Save again"):TR("บันทึกลงเครื่อง","Save to this device");
+  $("dnSave").classList.toggle("again",ready.saved);
+  const w=$("where");w.textContent="";
+  if(ready.saved){
+    const P=(c,t)=>{const e=document.createElement("span");e.className=c;e.textContent=t;w.append(e);};
+    const B=document.createElement("b");B.textContent=TR("ไฟล์อยู่ที่นี่","Find it here");w.append(B);
+    P("path",IOS?TR("แอป “ไฟล์” › ดาวน์โหลด","Files app › Downloads"):AND?TR("แอป “ไฟล์” (Files) › ดาวน์โหลด","Files app › Downloads"):TR("โฟลเดอร์ “ดาวน์โหลด” (Downloads)","Downloads folder"));w.append(document.createElement("br"));
+    P("",IOS?TR("ถ้ามีกล่องถามขึ้นมา ให้แตะ “ดาวน์โหลด”","If a box appears, tap “Download”."):AND?TR("หรือปัดแถบแจ้งเตือนจากขอบบนลงมา แล้วแตะชื่อไฟล์","Or swipe down from the top of the screen and tap the file name."):TR("หรือกดปุ่มดาวน์โหลดที่มุมขวาบนของเบราว์เซอร์","Or press the downloads button at the top right of the browser."));
+  }
+  $("dnShare").hidden=!ready.file;$("dnOpen").hidden=AND||(IOS&&!!ready.file);$("dnOpen").href=blobUrl;
+  $("howL").innerHTML=(isBook()?
+    [["กระดาษ A4 แนวตั้ง ขนาดจริง (100%)","A4 paper, upright, actual size (100%)"],["พิมพ์สองหน้า แบบ “พลิกด้านยาว” (Long edge)","Print on both sides, “flip on long edge”"],["เรียงตามลำดับ แล้วเย็บหรือเข้าเล่มด้านขวา","Keep the order and bind on the right-hand side"],["หน้าว่างในไฟล์ตั้งใจเว้นไว้ ไม่ต้องลบออก","Empty sides are there on purpose, so leave them in"]]:
+    isTwo()?[["กระดาษ A4 แนวนอน ขนาดจริง (100%)","A4 paper, sideways, actual size (100%)"],["พิมพ์หน้าเดียว","Print on one side"]]:
+    [["กระดาษ A4 แนวตั้ง ขนาดจริง (100%)","A4 paper, upright, actual size (100%)"],["พิมพ์หน้าเดียว","Print on one side"]]).map(x=>"<li>"+TR(x[0],x[1])+"</li>").join("");
+  document.querySelector(".howp summary").textContent=isBook()?TR("วิธีสั่งพิมพ์ให้ได้เหมือนมุศฮัฟ","How to print it like a mushaf"):TR("วิธีสั่งพิมพ์","How to print it");
+}
+function setReady(name,data){
   if(blobUrl)URL.revokeObjectURL(blobUrl);
   blobUrl=URL.createObjectURL(data);
-  const a=$("dlink");a.href=blobUrl;a.download=name;$("dnOpen").href=blobUrl;
-  $("dnF").textContent=name+" · "+(data.size/1e6).toFixed(data.size<1e7?1:0)+" MB";
-  doneFile=null;try{const f=new File([data],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]}))doneFile=f;}catch(_){}
-  $("dnShare").hidden=!doneFile;
-  a.click();$("done").showModal();
+  let file=null;try{const f=new File([data],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]}))file=f;}catch(_){}
+  ready={key:jobKey(),name,data,file,saved:false};
 }
-$("dnShare").addEventListener("click",()=>{if(doneFile)navigator.share({files:[doneFile],title:doneFile.name}).catch(()=>{});});
+/* saving waits for a tap: phones block a download that starts by itself, and the tap tells people that the file is theirs now */
+$("dnSave").addEventListener("click",()=>{
+  const a=$("dlink");a.href=blobUrl;a.download=ready.name;a.click();
+  ready.saved=true;stage("ready");$("dnB").scrollTop=0;
+});
+$("dnShare").addEventListener("click",()=>{if(ready.file)navigator.share({files:[ready.file],title:ready.name}).catch(()=>{});});
+$("dnX").addEventListener("click",()=>$("done").close());
+$("done").addEventListener("cancel",e=>{if($("dnB").dataset.st==="work")e.preventDefault();});
+$("stop").addEventListener("click",()=>{stopped=true;$("done").close();});
 $("go").addEventListener("click",async()=>{
+  if(APP){fillGate();$("gate").showModal();return;}
+  if(ready&&ready.key===jobKey()){stage("ready");$("done").showModal();return;}
   if(busy)return;
-  const [p,q]=range(),c=copies(),arrange=$("arrange").hidden?"group":val("arr");
-  const units=unitsFor(p,q,val("layout")).filter(u=>!off.has(ukey(u))),name=cleanName($("fname").value);
-  if(units.length*c+coverN()>MAXPAGES){say(overMax(),"err");return;}
-  setBusy(true);$("prog").style.width="3%";say(TR("กำลังเตรียมหน้าอัลกุรอาน…","Getting the pages…"));
-  let err="";
+  const units=realUnits().filter(u=>!off.has(ukey(u))),items=plan(units,copies(),$("arrange").hidden?"group":val("arr")),name=cleanName($("fname").value);
+  if(items.length>MAXPAGES){say(overMax(),"err");return;}
+  busy=true;stopped=false;say("");stage("work");setWork(2,TR("กำลังโหลดหน้าอัลกุรอาน","Getting the pages"));$("done").showModal();
+  let err="",lock=null;
+  try{lock=await navigator.wakeLock.request("screen");}catch(_){}
   try{
     if(!(await loadLib()))throw new Error(TR("ตัวทำไฟล์โหลดไม่ขึ้น ตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง","The file maker did not load. Check your connection and press again."));
-    const bytes=await buildPdf(PDFLib,getBuf,PARTS,units,c,arrange,(stage,i,n)=>{
-      const f=stage==="load"?i/n*.75:.75+i/n*.2;
-      $("prog").style.width=Math.max(3,f*100)+"%";
-      say(stage==="load"?TR("กำลังเตรียมหน้าอัลกุรอาน ","Getting the pages ")+Math.round(i/n*100)+"%":TR("กำลังรวมเป็นไฟล์เดียว…","Putting the file together…"));
-    },coverOn()?coverJpeg:null);
-    $("prog").style.width="100%";
-    finish(name,new Blob([bytes],{type:"application/pdf"}));
-  }catch(e){console.warn(e);err=e instanceof RangeError?TR("ไฟล์ใหญ่เกินที่เครื่องนี้รับไหว ลองเลือกช่วงให้สั้นลง","This file is too large for this device. Choose a shorter range."):(e&&e.message)||TR("ทำไฟล์ไม่สำเร็จ ลองกดอีกครั้ง","That did not work. Please press again.");}
-  setBusy(false);say(err,err?"err":"");
-  setTimeout(()=>{$("prog").style.width="0";},500);
+    const bytes=await buildPdf(PDFLib,getBuf,PARTS,items,(st,i,n)=>{
+      if(stopped)throw STOP;
+      if(st==="load")setWork(2+i/n*76);else setWork(78+i/n*18,TR("กำลังรวมเป็นไฟล์เดียว","Putting the file together"));
+    },coverJpeg);
+    if(stopped)throw STOP;
+    setReady(name,new Blob([bytes],{type:"application/pdf"}));stage("ready");$("dnSave").focus({preventScroll:true});
+  }catch(e){
+    if(e!==STOP){console.warn(e);err=e instanceof RangeError?TR("ไฟล์ใหญ่เกินที่เครื่องนี้รับไหว ลองเลือกช่วงให้สั้นลง","This file is too large for this device. Choose a shorter range."):(e&&e.message)||TR("ทำไฟล์ไม่สำเร็จ ลองกดอีกครั้ง","That did not work. Please press again.");}
+    if($("done").open)$("done").close();
+  }
+  if(lock)lock.release().catch(()=>{});
+  busy=false;goLabel();if(err)say(err,"err");
 });
 
 /* ---------- text size, light or dark, language ---------- */
@@ -1854,14 +1983,15 @@ function applyLang(user){
   document.title=TR("ชุดฝึกเขียนอัลกุรอาน","Quran Tracing Workbook");
   $("langLab").textContent=EN()?"ภาษาไทย":"English";$("langBtn").lang=EN()?"th":"en";
   if(user||EN())document.querySelector('input[name="clang"][value="'+LANG+'"]').checked=true;
-  buildCoverUI(false);updateScopeUI();applyTheme();applySize();setBusy(busy);
-  sig="";render();if($("oCover").open)drawThumbs();
+  buildCoverUI(false);updateScopeUI();applyTheme();applySize();$("copyLink").textContent=TR("คัดลอกลิงก์หน้านี้ไว้ส่งต่อ","Copy the link to this page");
+  sig="";render();drawThumbs();
 }
 $("langBtn").addEventListener("click",()=>{LANG=EN()?"th":"en";applyLang(true);});
 
 buildCoverUI(true);fillSelects();applyLang(false);
 if(window.ResizeObserver)new ResizeObserver(()=>fitProof()).observe($("pstage"));
 window.addEventListener("load",()=>{fitProof();scrollRail();});
+if(APP){fillGate();$("gate").showModal();}
 </script>
 </body>
 </html>
